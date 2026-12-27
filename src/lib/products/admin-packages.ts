@@ -3,7 +3,7 @@ import { getFeaturedPackages, getPackageBySlug } from "@/lib/content";
 
 /**
  * Tour packages as the admin Products area sees them: every admin-managed tour, drafts
- * included, plus any tours the website serves from Sanity or the built-in data.
+ * included, plus any tours the website serves from the built-in sample data.
  */
 
 export type AdminPackage = {
@@ -29,7 +29,7 @@ export async function listAdminPackages(): Promise<AdminPackage[]> {
   const stored = new Set(rows.map((r) => r.slug));
   return [
     ...rows.map((r) => ({ ...r, imageUrl: r.imageUrl || undefined })),
-    // Tours the site shows that aren't in the database (Sanity / sample data): options only
+    // Tours the site shows that aren't in the database (sample data): options only
     ...site
       .filter((p) => !stored.has(p.slug))
       .map((p) => ({ slug: p.slug, title: p.title, price: p.price, category: p.category, imageUrl: p.image.url, languages: p.languages ?? [] })),

@@ -6,7 +6,6 @@ import { fakeSession, makeUser, resetDatabase } from "../helpers";
 
 const authMock = vi.hoisted(() => vi.fn());
 vi.mock("@/auth", () => ({ auth: authMock }));
-vi.mock("@/sanity/lib/client", () => ({ client: { fetch: vi.fn() } }));
 
 const { POST: book } = await import("@/app/api/bookings/route");
 const { GET: availability } = await import("@/app/api/availability/route");

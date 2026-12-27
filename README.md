@@ -1,11 +1,11 @@
 # Ceylon IT Tours
 
-Next.js 16 (App Router) site with Sanity CMS for content, Auth.js (email/password + Google) for accounts,
-and PostgreSQL (Prisma 7) for users and bookings.
+Next.js 16 (App Router) site with Auth.js (email/password + Google) for accounts
+and PostgreSQL (Prisma 7) for content, users and bookings.
 
 | Concern | Where |
 |---|---|
-| Website content (packages, blogs, …) | Sanity — Studio at `/cms` |
+| Website content (packages, blogs, …) | PostgreSQL — managed at `/admin/products` and `/admin/content`; images in Supabase Storage |
 | Users, Google links, bookings, booking history | PostgreSQL — `prisma/schema.prisma` |
 | Auth | `src/auth.ts`, `src/lib/auth/*`, route protection in `src/proxy.ts` |
 | Bookings | `src/lib/bookings.ts`, created from `/api/contact`, managed at `/admin/bookings` |
@@ -41,7 +41,7 @@ See `.env.example`. Summary:
 | `ADMIN_EMAILS` | for admins | Comma-separated; case-insensitive |
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | optional | Google button is hidden when unset |
 | `RESEND_API_KEY` / `EMAIL_FROM` | optional | Without a key, emails are skipped (logged) and everything else still works |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` / `NEXT_PUBLIC_SANITY_DATASET` | yes | Sanity CMS |
+| `NEXT_PUBLIC_SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | for uploads | Supabase Storage for images uploaded in the admin area |
 
 ## Admins
 

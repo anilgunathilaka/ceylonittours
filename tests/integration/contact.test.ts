@@ -4,8 +4,6 @@ import { fakeSession, makeUser, resetDatabase } from "../helpers";
 
 const authMock = vi.hoisted(() => vi.fn());
 vi.mock("@/auth", () => ({ auth: authMock }));
-// Sanity isn't configured in tests, so content comes from the local package data
-vi.mock("@/sanity/lib/client", () => ({ client: { fetch: vi.fn() } }));
 
 const { POST } = await import("@/app/api/contact/route");
 

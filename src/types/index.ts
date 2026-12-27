@@ -1,4 +1,4 @@
-export interface SanityImage {
+export interface ContentImage {
   url: string;
   alt: string;
   width: number;
@@ -11,7 +11,7 @@ export interface Destination {
   region: string;
   tagline: string;
   description: string;
-  image: SanityImage;
+  image: ContentImage;
   tourCount: number;
   startingPrice: number;
   featured: boolean;
@@ -40,7 +40,7 @@ export interface TourPackage {
   location?: string;
   destinationSlugs: string[];
   category: TourCategory;
-  image: SanityImage;
+  image: ContentImage;
   durationDays?: number;
   durationNights?: number;
   /** Human duration label for hour-based or range-based tours, e.g. "7.5–8 hours" */
@@ -94,7 +94,7 @@ export interface TourPackage {
   /** Short public "Product ID" */
   productNumber?: number;
   /** Extra photos for the gallery, after the main image */
-  gallery?: SanityImage[];
+  gallery?: ContentImage[];
   meetingPoint?: {
     type: "meeting_point" | "pickup" | "both";
     name?: string;
@@ -127,7 +127,7 @@ export interface Experience {
   name: string;
   category: TourCategory;
   description: string;
-  image: SanityImage;
+  image: ContentImage;
   tourCount: number;
 }
 
@@ -136,7 +136,7 @@ export interface Testimonial {
   name: string;
   country: string;
   countryFlag: string;
-  avatar: SanityImage;
+  avatar: ContentImage;
   quote: string;
   rating: number;
   tripName: string;
@@ -146,7 +146,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
-  image: SanityImage;
+  image: ContentImage;
   category: string;
   readTimeMinutes: number;
   publishedAt: string;
@@ -159,6 +159,6 @@ export interface Stat {
 }
 
 export interface GalleryImage {
-  image: SanityImage;
+  image: ContentImage;
   location: string;
 }

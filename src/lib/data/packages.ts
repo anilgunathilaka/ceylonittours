@@ -8,7 +8,7 @@ function gygImage(slug: string, alt: string) {
 /**
  * Live GetYourGuide catalogue (getyourguide.com/ceylon-it-tours-s305136), synced manually.
  * Thumbnails are cropped from a supplier-page screenshot until real photography is
- * uploaded via Sanity — see AGENTS.md / packages.ts history for context.
+ * uploaded in /admin/content — see AGENTS.md / packages.ts history for context.
  */
 export const packages: TourPackage[] = [
   {

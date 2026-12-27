@@ -3,11 +3,11 @@ import { applyDiscount, type TourDiscount } from "@/lib/products/pricing";
 import { sriLankaToday } from "@/lib/products/slots";
 import { durationLabels, FEATURES, startTimeLabels } from "@/lib/tour-filters";
 import { prisma } from "@/lib/db";
-import type { BlogPost, Destination, Experience, SanityImage, Testimonial, TourCategory, TourPackage } from "@/types";
+import type { BlogPost, Destination, Experience, ContentImage, Testimonial, TourCategory, TourPackage } from "@/types";
 
 /**
  * Website reads from the admin-managed content tables. Only PUBLISHED rows are returned,
- * converted to the same shapes the Sanity queries produced, so no component changes are needed.
+ * converted to the shapes the components expect.
  *
  * Results are cached under CONTENT_CACHE_TAG: saving in /admin/content expires the tag so the
  * site updates immediately; the hourly revalidate is only a safety net.
@@ -17,7 +17,7 @@ const CACHE = { tags: [CONTENT_CACHE_TAG], revalidate: 3600 };
 
 const published = { status: "PUBLISHED" } as const;
 
-function image(url: string | null, alt: string, width?: number | null, height?: number | null): SanityImage {
+function image(url: string | null, alt: string, width?: number | null, height?: number | null): ContentImage {
   return { url: url ?? "", alt, width: width ?? 1600, height: height ?? 1067 };
 }
 

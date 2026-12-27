@@ -34,9 +34,6 @@ export default defineConfig({
       TEST_DATABASE_GUARD: "1",
       ADMIN_EMAILS: "Admin@Example.test, ops@example.test",
       RESEND_API_KEY: "",
-      // Empty Sanity config: content falls back to local data (no network in tests)
-      NEXT_PUBLIC_SANITY_PROJECT_ID: "",
-      NEXT_PUBLIC_SANITY_DATASET: "",
     },
     setupFiles: ["tests/setup.ts"],
     testTimeout: 30_000,
