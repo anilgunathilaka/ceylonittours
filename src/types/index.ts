@@ -116,6 +116,8 @@ export interface TourPackage {
   petFriendly?: boolean;
   petPolicy?: string;
   guideCertifications?: string[];
+  /** Labels for the filters on the tour packages page (see lib/tour-filters.ts) */
+  filters?: { interests: string[]; startTimes: string[]; durations: string[]; features: string[] };
 }
 
 export type CancellationPolicy = "free_24h" | "free_48h" | "free_7d" | "non_refundable" | "custom";

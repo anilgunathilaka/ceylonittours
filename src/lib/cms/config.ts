@@ -3,6 +3,8 @@
  * server-side validation, so it must not import anything server-only.
  */
 
+import { DURATIONS, FEATURES, INTERESTS, START_TIMES } from "@/lib/tour-filters";
+
 export const CONTENT_TYPES = ["tour-packages", "destinations", "experiences", "testimonials", "blog-posts"] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 
@@ -198,6 +200,27 @@ export const CONTENT_CONFIG: Record<ContentType, ContentTypeConfig> = {
             max: 15,
             itemsHint: "up to 15",
             help: `Tags that help customers find the tour, one per line — e.g. ${KEYWORD_SUGGESTIONS.slice(0, 8).join(", ")}`,
+          },
+        ],
+      },
+      {
+        title: "Filters",
+        fields: [
+          {
+            kind: "choices",
+            name: "filterInterests",
+            label: "Interests",
+            options: INTERESTS,
+            help: "These filters help customers find the tour on the tour packages page. Tick everything that applies.",
+          },
+          { kind: "choices", name: "filterStartTimes", label: "Start time", options: START_TIMES, help: "Leave empty to use the start times of the tour's options" },
+          { kind: "choices", name: "filterDurations", label: "Duration", options: DURATIONS, help: "Leave empty to use the tour's duration" },
+          {
+            kind: "choices",
+            name: "filterFeatures",
+            label: "Features",
+            options: FEATURES,
+            help: "Leave empty to use the tour's group size, pickup and options. If you tick any, only the ticked ones are used.",
           },
         ],
       },

@@ -24,6 +24,7 @@ vi.mock("next/cache", () => ({
 }));
 
 const { saveContentAction, deleteContentAction } = await import("@/app/admin/content/actions");
+const { toFormValues } = await import("@/lib/cms/form-values");
 const { listContent } = await import("@/lib/cms/repository");
 const { getDatabasePackages, getDatabaseTestimonials, getDatabaseBlogPosts } = await import("@/lib/content/database");
 
@@ -101,6 +102,49 @@ describe("admin content", () => {
       image: { alt: "Tea country", width: 1600, height: 1067 },
     });
     expect(pkg.durationDays).toBeUndefined();
+  });
+
+  it("saves the filters the admin ticked and shows them again in the form", async () => {
+    const data = packageForm();
+    for (const interest of ["Nature", "Train rides"]) data.append("filterInterests", interest);
+    data.append("filterStartTimes", "Morning (before 12 PM)");
+    data.append("filterDurations", "2 days");
+    data.append("filterFeatures", "Family friendly");
+    await saveAs(data);
+
+    expect((await getDatabasePackages())[0].filters).toEqual({
+      interests: ["Nature", "Train rides"],
+      startTimes: ["Morning (before 12 PM)"],
+      durations: ["2 days"],
+      features: ["Family friendly"],
+    });
+    const row = await prisma.tourPackage.findFirstOrThrow();
+    expect(toFormValues("tour-packages", row)).toMatchObject({ filterInterests: ["Nature", "Train rides"], filterFeatures: ["Family friendly"] });
+  });
+
+  it("works out empty filters from the tour's active options", async () => {
+    await saveAs(packageForm({ groupSize: "Small group" }));
+    const option = { packageSlug: "kandy-to-ella", title: "Shared", durationLabel: "8 hours" };
+    await prisma.tourOption.create({
+      data: {
+        ...option,
+        pickupIncluded: true,
+        rules: {
+          create: [
+            { startDate: new Date("2019-01-01"), weekdays: [1], startTimes: ["08:00", "13:30"], capacity: 5 },
+            { startDate: new Date("2019-01-01"), weekdays: [1], startTimes: ["19:00"], capacity: 5, endDate: new Date("2020-01-01") },
+          ],
+        },
+      },
+    });
+    await prisma.tourOption.create({ data: { ...option, title: "Off", active: false, wheelchairAccessible: true } });
+
+    expect((await getDatabasePackages())[0].filters).toEqual({
+      interests: [],
+      startTimes: ["Morning (before 12 PM)", "Afternoon (12–5 PM)"],
+      durations: ["Full day (7+ hours)"],
+      features: ["Small group", "Hotel pickup"],
+    });
   });
 
   it("keeps drafts off the website and lets an edit unpublish", async () => {

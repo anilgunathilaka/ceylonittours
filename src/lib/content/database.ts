@@ -1,5 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { applyDiscount, type TourDiscount } from "@/lib/products/pricing";
+import { sriLankaToday } from "@/lib/products/slots";
+import { durationLabels, FEATURES, startTimeLabels } from "@/lib/tour-filters";
 import { prisma } from "@/lib/db";
 import type { BlogPost, Destination, Experience, SanityImage, Testimonial, TourCategory, TourPackage } from "@/types";
 
@@ -49,10 +51,59 @@ export const getDatabaseDestinations = unstable_cache(
   CACHE,
 );
 
+type OptionFacts = {
+  durationLabel: string | null;
+  isPrivate: boolean;
+  pickupIncluded: boolean;
+  wheelchairAccessible: boolean;
+  skipTheLine: boolean;
+  rules: { startTimes: string[] }[];
+};
+
+/** The admin's filter choices, or what the tour's bookable options say when a filter was left empty */
+function packageFilters(
+  p: { filterInterests: string[]; filterStartTimes: string[]; filterDurations: string[]; filterFeatures: string[]; groupSize: string; meetingType: string | null; durationDays: number | null; durationLabel: string | null },
+  options: OptionFacts[],
+): NonNullable<TourPackage["filters"]> {
+  const or = (chosen: string[], fallback: () => string[]) => (chosen.length > 0 ? chosen : fallback());
+  const has: Partial<Record<(typeof FEATURES)[number], boolean>> = {
+    "Private tour": /private/i.test(p.groupSize) || options.some((o) => o.isPrivate),
+    "Small group": /small group/i.test(p.groupSize),
+    "Hotel pickup": p.meetingType === "pickup" || p.meetingType === "both" || options.some((o) => o.pickupIncluded),
+    "Wheelchair accessible": options.some((o) => o.wheelchairAccessible),
+    "Skip the line": options.some((o) => o.skipTheLine),
+  };
+  return {
+    interests: p.filterInterests,
+    startTimes: or(p.filterStartTimes, () => startTimeLabels(options.flatMap((o) => o.rules.flatMap((r) => r.startTimes)))),
+    durations: or(p.filterDurations, () => {
+      const own = durationLabels(p.durationDays ?? undefined, p.durationLabel ?? undefined);
+      return own.length > 0 ? own : [...new Set(options.flatMap((o) => durationLabels(undefined, o.durationLabel ?? undefined)))];
+    }),
+    features: or(p.filterFeatures, () => FEATURES.filter((feature) => has[feature])),
+  };
+}
+
 export const getDatabasePackages = unstable_cache(
   async (): Promise<TourPackage[]> => {
-    const rows = await prisma.tourPackage.findMany({ where: published, orderBy: { createdAt: "asc" } });
+    const today = new Date(`${sriLankaToday()}T00:00:00.000Z`);
+    const [rows, options] = await Promise.all([
+      prisma.tourPackage.findMany({ where: published, orderBy: { createdAt: "asc" } }),
+      prisma.tourOption.findMany({
+        where: { active: true },
+        select: {
+          packageSlug: true,
+          durationLabel: true,
+          isPrivate: true,
+          pickupIncluded: true,
+          wheelchairAccessible: true,
+          skipTheLine: true,
+          rules: { where: { OR: [{ endDate: null }, { endDate: { gte: today } }] }, select: { startTimes: true } },
+        },
+      }),
+    ]);
     return rows.map((p) => ({
+      filters: packageFilters(p, options.filter((o) => o.packageSlug === p.slug)),
       slug: p.slug,
       productNumber: p.productNumber,
       title: p.title,
@@ -116,7 +167,7 @@ export const getDatabasePackages = unstable_cache(
         .map((q) => ({ question: q.question!, required: q.required === true })),
     }));
   },
-  ["cms-tour-packages"],
+  ["cms-tour-packages-v2"],
   CACHE,
 );
 

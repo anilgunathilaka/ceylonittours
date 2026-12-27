@@ -52,6 +52,14 @@ describe("parseContentForm", () => {
     });
   });
 
+  it("accepts only the fixed filter choices", () => {
+    const good = parseContentForm("tour-packages", form({ ...validPackage, filterInterests: ["Nature", "Temples"] }));
+    expect(good.ok && good.data).toMatchObject({ filterInterests: ["Nature", "Temples"], filterFeatures: [] });
+    const bad = parseContentForm("tour-packages", form({ ...validPackage, filterInterests: ["Nature", "Made up"] }));
+    if (bad.ok) expect(bad.data.filterInterests).toEqual(["Nature"]);
+    else expect(bad.errors).toHaveProperty("filterInterests");
+  });
+
   it("treats anything other than PUBLISHED as a draft", () => {
     const result = parseContentForm("tour-packages", form({ ...validPackage, status: "anything" }));
     expect(result.ok && result.status).toBe("DRAFT");
