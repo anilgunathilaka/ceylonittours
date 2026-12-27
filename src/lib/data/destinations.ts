@@ -183,7 +183,3 @@ export const destinations: Destination[] = [
     mapPosition: { x: 48, y: 20 },
   },
 ];
-
-export function getDestinationBySlug(slug: string) {
-  return destinations.find((d) => d.slug === slug);
-}

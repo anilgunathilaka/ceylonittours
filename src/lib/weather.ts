@@ -1,3 +1,6 @@
+import { filterKey } from "@/lib/tour-filters";
+
+/** By destination name, as a URL key ("Nuwara Eliya" -> "nuwara-eliya") */
 export const destinationCoordinates: Record<string, { lat: number; lon: number }> = {
   sigiriya: { lat: 7.957, lon: 80.7603 },
   kandy: { lat: 7.2906, lon: 80.6337 },
@@ -9,6 +12,10 @@ export const destinationCoordinates: Record<string, { lat: number; lon: number }
   colombo: { lat: 6.9271, lon: 79.8612 },
   trincomalee: { lat: 8.5874, lon: 81.2152 },
   anuradhapura: { lat: 8.3114, lon: 80.4037 },
+  polonnaruwa: { lat: 7.9403, lon: 81.0188 },
+  pinnawala: { lat: 7.3008, lon: 80.3886 },
+  kithulgala: { lat: 6.9897, lon: 80.4178 },
+  ambuluwawa: { lat: 7.1617, lon: 80.5475 },
 };
 
 const weatherCodeDescriptions: Record<number, string> = {
@@ -42,8 +49,8 @@ export interface DestinationWeather {
   description: string;
 }
 
-export async function fetchDestinationWeather(slug: string): Promise<DestinationWeather> {
-  const coords = destinationCoordinates[slug];
+export async function fetchDestinationWeather(name: string): Promise<DestinationWeather> {
+  const coords = destinationCoordinates[filterKey(name)];
   if (!coords) {
     throw new Error("No coordinates available for this destination");
   }
