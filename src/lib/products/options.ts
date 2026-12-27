@@ -2,7 +2,7 @@ import { prisma } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
 import { BookingStatus as DbStatus } from "@/generated/prisma/enums";
 import type { GroupTier, Offer, PriceCategory, PricingMode, Season } from "@/lib/products/pricing";
-import { quoteWithBestOffer, tourDiscountOffer, type TourDiscount } from "@/lib/products/pricing";
+import { fromPrice, quoteWithBestOffer, tourDiscountOffer, type TourDiscount } from "@/lib/products/pricing";
 import { computeSlots, slotKey, sriLankaToday, type DaySlots, type SlotBlock, type SlotRule } from "@/lib/products/slots";
 
 /**
@@ -356,4 +356,34 @@ export async function assertSeatsForMove(
       `Not enough spots: ${slot.remaining} left at ${booking.startTime} on ${date}, this booking needs ${booking.totalParticipants}.`,
     );
   }
+}
+
+/**
+ * Tours with space, by date: { "2027-03-01": [{ slug, times }] }. A time counts when it is open for
+ * booking and still has room for the option's smallest group. Dates without any tour are left out.
+ */
+export async function getOpenToursByDate(packageSlugs: string[], from: string, to: string, { now = new Date() } = {}) {
+  const rows = await prisma.tourOption.findMany({
+    where: { packageSlug: { in: packageSlugs }, active: true },
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+  });
+  // An option without prices can't be booked yet
+  const options = rows.map(toOption).filter((option) => fromPrice(option) !== null);
+  const slots = await getAvailability(options, from, to, { now });
+
+  const byDate = new Map<string, Map<string, Set<string>>>();
+  for (const option of options) {
+    for (const day of slots.get(option.id) ?? []) {
+      for (const slot of day.slots) {
+        if (slot.status !== "available" || slot.remaining < Math.max(1, option.minParticipants)) continue;
+        const tours = byDate.get(day.date) ?? new Map<string, Set<string>>();
+        byDate.set(day.date, tours.set(option.packageSlug, (tours.get(option.packageSlug) ?? new Set()).add(slot.time)));
+      }
+    }
+  }
+  return Object.fromEntries(
+    [...byDate]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([date, tours]) => [date, [...tours].map(([slug, times]) => ({ slug, times: [...times].sort() }))]),
+  );
 }

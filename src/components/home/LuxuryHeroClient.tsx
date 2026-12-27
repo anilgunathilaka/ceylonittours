@@ -6,7 +6,6 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, CloudSun } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { destinations } from "@/lib/data/destinations";
 import { fetchDestinationWeather, type DestinationWeather } from "@/lib/weather";
 import { formatDisplayDate, getMonthGrid, startOfDay, toISODate, weekdayLabels } from "@/lib/date";
 import type { TourPackage } from "@/types";
@@ -33,6 +32,8 @@ const heroSlides = [
 ];
 
 const HERO_SLIDE_MS = 6000;
+
+type Place = { slug: string; name: string };
 
 function DateField({
   label,
@@ -193,10 +194,12 @@ function DateField({
 function DestinationDropdown({
   value,
   onChange,
+  destinations,
   className,
 }: {
   value: string;
   onChange: (value: string) => void;
+  destinations: Place[];
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -289,7 +292,13 @@ function DestinationDropdown({
   );
 }
 
-export function LuxuryHeroClient({ floatingPackages: _floatingPackages }: { floatingPackages: TourPackage[] }) {
+export function LuxuryHeroClient({
+  floatingPackages: _floatingPackages,
+  destinations,
+}: {
+  floatingPackages: TourPackage[];
+  destinations: Place[];
+}) {
   void _floatingPackages;
 
   const router = useRouter();
@@ -328,7 +337,7 @@ export function LuxuryHeroClient({ floatingPackages: _floatingPackages }: { floa
     setWeatherLoading(true);
     setWeatherError(null);
     try {
-      const result = await fetchDestinationWeather(destination);
+      const result = await fetchDestinationWeather(destinations.find((d) => d.slug === destination)?.name ?? destination);
       setWeather(result);
     } catch {
       setWeatherError("Weather unavailable");
@@ -369,7 +378,7 @@ export function LuxuryHeroClient({ floatingPackages: _floatingPackages }: { floa
             onSubmit={handleSearch}
             className="relative z-20 flex flex-col gap-3 rounded-[14px] bg-white p-5 lg:flex-row lg:items-stretch"
           >
-            <DestinationDropdown value={destination} onChange={handleDestinationChange} />
+            <DestinationDropdown value={destination} onChange={handleDestinationChange} destinations={destinations} />
 
             <button
               type="button"
