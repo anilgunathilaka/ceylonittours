@@ -234,6 +234,11 @@ model TourPackage {
   /// The admin confirmed they hold the rights to the tour photos
   photoRightsConfirmed Boolean  @default(false)
   petPolicy            String?
+  /// Filters on the tour packages page. Empty = worked out from the tour's other details
+  filterInterests      String[] @default([])
+  filterStartTimes     String[] @default([])
+  filterDurations      String[] @default([])
+  filterFeatures       String[] @default([])
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

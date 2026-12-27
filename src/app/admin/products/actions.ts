@@ -1,8 +1,9 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth/admin";
+import { CONTENT_CACHE_TAG } from "@/lib/content/database";
 import { prisma } from "@/lib/db";
 import { addDays } from "@/lib/products/slots";
 import { blockFormSchema, optionFormSchema, ruleFormSchema } from "@/lib/products/validation";
@@ -28,6 +29,9 @@ function firstErrors(issues: { path: PropertyKey[]; message: string }[]) {
 
 /** Package page shows "From" prices and the booking widget, so refresh it after changes */
 function refreshPackage(slug: string) {
+  // Tour filters use the options' start times, duration and features
+  updateTag(CONTENT_CACHE_TAG);
+  revalidatePath("/tour-packages");
   revalidatePath(`/tour-packages/${slug}`);
   revalidatePath(`/admin/products/${slug}`);
 }

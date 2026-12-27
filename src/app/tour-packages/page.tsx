@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PackagesCatalog, PackagesCatalogFallback } from "@/components/tour-packages/PackagesCatalog";
-import { getFeaturedPackages } from "@/lib/content";
+import { getDestinations, getFeaturedPackages } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Tour Packages",
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default async function TourPackagesPage() {
-  const packages = await getFeaturedPackages();
+  const [packages, destinations] = await Promise.all([getFeaturedPackages(), getDestinations()]);
+  const places = Object.fromEntries(destinations.map((d) => [d.slug, d.name]));
 
   return (
     <section className="bg-ivory py-20 lg:py-28">
@@ -23,8 +24,8 @@ export default async function TourPackagesPage() {
 
         <div className="mt-12">
           {/* Fallback keeps the full list in the static HTML; the URL's ?category= applies after load */}
-          <Suspense fallback={<PackagesCatalogFallback packages={packages} />}>
-            <PackagesCatalog packages={packages} />
+          <Suspense fallback={<PackagesCatalogFallback packages={packages} places={places} />}>
+            <PackagesCatalog packages={packages} places={places} />
           </Suspense>
         </div>
       </Container>
