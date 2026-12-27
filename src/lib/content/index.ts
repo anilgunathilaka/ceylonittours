@@ -1,19 +1,7 @@
 /**
- * Content-fetch abstraction. When a Sanity project is connected
- * (NEXT_PUBLIC_SANITY_PROJECT_ID is set), each function queries Sanity via
- * GROQ. Until then — or if a query errors, or a document type simply has no
- * entries in Sanity yet — it falls back to the local typed data in
- * src/lib/data, so the site keeps working while content is migrated in
- * gradually through the Studio at /cms.
+ * Website content comes from the tables managed in /admin/content. If a query fails, or a
+ * content type has no published entries yet, the sample data in src/lib/data is shown instead.
  */
-import { client } from "@/sanity/lib/client";
-import {
-  blogPostsQuery,
-  destinationsQuery,
-  experiencesQuery,
-  packagesQuery,
-  testimonialsQuery,
-} from "@/sanity/lib/queries";
 import { destinations } from "@/lib/data/destinations";
 import { packages } from "@/lib/data/packages";
 import { experiences } from "@/lib/data/experiences";
@@ -30,20 +18,6 @@ import {
 } from "@/lib/content/database";
 import type { BlogPost, Destination, Experience, TourPackage, Testimonial } from "@/types";
 
-const useDatabase = process.env.CONTENT_SOURCE === "database";
-
-/**
- * Checked via raw process.env (not src/sanity/env.ts, which throws when
- * unset) so this stays a safe boolean even before .env.local is configured.
- */
-const isSanityConfigured = Boolean(process.env.NEXT_PUBLIC_SANITY_PROJECT_ID);
-
-/**
- * Pages using Sanity data re-render in the background at most this often. The signed webhook at
- * /api/revalidate refreshes them immediately on publish; this is the safety net if a webhook is missed.
- */
-const SANITY_REVALIDATE_SECONDS = 3600;
-
 async function fromDatabase<T>(load: () => Promise<T[]>, fallback: T[]): Promise<T[]> {
   try {
     const result = await load();
@@ -54,21 +28,8 @@ async function fromDatabase<T>(load: () => Promise<T[]>, fallback: T[]): Promise
   }
 }
 
-async function withFallback<T>(query: string, fallback: T[], load: () => Promise<T[]>): Promise<T[]> {
-  if (useDatabase) return fromDatabase(load, fallback);
-  if (!isSanityConfigured) return fallback;
-
-  try {
-    const result = await client.fetch<T[]>(query, {}, { next: { revalidate: SANITY_REVALIDATE_SECONDS } });
-    return result.length > 0 ? result : fallback;
-  } catch (error) {
-    console.error("Sanity query failed, using local fallback data:", error);
-    return fallback;
-  }
-}
-
 export async function getDestinations() {
-  return withFallback<Destination>(destinationsQuery, destinations, getDatabaseDestinations);
+  return fromDatabase<Destination>(getDatabaseDestinations, destinations);
 }
 
 export async function getFeaturedDestinations() {
@@ -77,7 +38,7 @@ export async function getFeaturedDestinations() {
 }
 
 export async function getFeaturedPackages() {
-  return withFallback<TourPackage>(packagesQuery, packages, getDatabasePackages);
+  return fromDatabase<TourPackage>(getDatabasePackages, packages);
 }
 
 export async function getPackageBySlug(slug: string) {
@@ -86,19 +47,19 @@ export async function getPackageBySlug(slug: string) {
 }
 
 export async function getExperiences() {
-  return withFallback<Experience>(experiencesQuery, experiences, getDatabaseExperiences);
+  return fromDatabase<Experience>(getDatabaseExperiences, experiences);
 }
 
 export async function getTestimonials() {
-  return withFallback<Testimonial>(testimonialsQuery, testimonials, getDatabaseTestimonials);
+  return fromDatabase<Testimonial>(getDatabaseTestimonials, testimonials);
 }
 
 export async function getLatestBlogPosts(limit = 3) {
-  const all = await withFallback<BlogPost>(blogPostsQuery, blogPosts, getDatabaseBlogPosts);
+  const all = await fromDatabase<BlogPost>(getDatabaseBlogPosts, blogPosts);
   return all.slice(0, limit);
 }
 
-// Not yet modeled in Sanity — local data only.
+// Not managed in the admin area — local data only.
 export async function getGalleryImages() {
   return galleryImages;
 }

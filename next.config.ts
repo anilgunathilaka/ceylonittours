@@ -28,10 +28,6 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
       },
       {
-        protocol: "https",
-        hostname: "cdn.sanity.io",
-      },
-      {
         // Images uploaded in /admin/content (Supabase Storage public bucket)
         protocol: "https",
         hostname: "*.supabase.co",

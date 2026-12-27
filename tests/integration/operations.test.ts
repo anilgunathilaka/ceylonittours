@@ -5,7 +5,6 @@ import { fakeSession, makeUser, resetDatabase } from "../helpers";
 
 const authMock = vi.hoisted(() => vi.fn());
 vi.mock("@/auth", () => ({ auth: authMock }));
-vi.mock("@/sanity/lib/client", () => ({ client: { fetch: vi.fn() } }));
 vi.mock("next/cache", () => ({
   // Outside Next.js there is no cache store: run the wrapped function directly
   unstable_cache: <T extends (...args: never[]) => unknown>(fn: T) => fn,

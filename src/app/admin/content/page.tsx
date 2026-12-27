@@ -16,7 +16,6 @@ export default async function AdminContentPage() {
   if (!(await getAdminSession())) notFound();
 
   const counts = await Promise.all(CONTENT_SECTION_TYPES.map((type) => countContent(type)));
-  const source = process.env.CONTENT_SOURCE === "database" ? "database" : "sanity";
 
   return (
     <AdminShell
@@ -31,15 +30,6 @@ export default async function AdminContentPage() {
         </>
       }
     >
-        <header className="flex flex-col gap-4">
-          {source !== "database" && (
-            <p className="rounded-xl bg-gold/10 px-4 py-3 text-sm text-midnight ring-1 ring-gold/30">
-              The website is still reading content from <strong>Sanity</strong>. Content saved here is stored safely but
-              won’t appear on the site until <code>CONTENT_SOURCE=database</code> is set.
-            </p>
-          )}
-        </header>
-
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CONTENT_SECTION_TYPES.map((type, index) => (
             <li key={type}>

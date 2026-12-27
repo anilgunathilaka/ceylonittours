@@ -1,6 +1,6 @@
 /**
  * Curated, verified Unsplash placeholder photography. Swap for real Ceylon IT
- * Tours photography (via Sanity) before launch — ids here are illustrative,
+ * Tours photography (uploaded in /admin/content) before launch — ids here are illustrative,
  * not guaranteed to depict the exact named landmark.
  */
 export function unsplash(id: string, width = 1200, height?: number) {

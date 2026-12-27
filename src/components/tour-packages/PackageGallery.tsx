@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
-import type { SanityImage } from "@/types";
+import type { ContentImage } from "@/types";
 
 /** Main photo plus up to four thumbnails; any photo opens a full-screen viewer. */
-export function PackageGallery({ images }: { images: SanityImage[] }) {
+export function PackageGallery({ images }: { images: ContentImage[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const count = images.length;
   const go = useCallback((delta: number) => setOpen((i) => (i === null ? i : (i + delta + count) % count)), [count]);

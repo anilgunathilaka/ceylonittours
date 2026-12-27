@@ -57,7 +57,7 @@ model Account {
 model Booking {
   id                  String        @id @default(uuid())
   userId              String
-  /// Sanity/local package slug, plus a title snapshot taken at booking time
+  /// Tour package slug, plus a title snapshot taken at booking time
   packageSlug         String
   packageTitle        String
   customerName        String
