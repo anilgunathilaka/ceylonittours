@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Noto_Sans_Sinhala } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
@@ -8,6 +7,8 @@ import { Footer } from "@/components/layout/Footer";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { AuthSessionProvider } from "@/components/auth/AuthSessionProvider";
 
+// All fonts are files in this project. With next/font/google the build fetches the font CSS separately for
+// the pages and the stylesheet; when Google answers differently, the names no longer match and the font is lost.
 const satoshi = localFont({
   variable: "--font-satoshi",
   src: "./fonts/Satoshi-Variable.woff2",
@@ -16,17 +17,24 @@ const satoshi = localFont({
   display: "swap",
 });
 
-const cormorantGaramond = Cormorant_Garamond({
+const cormorantGaramond = localFont({
   variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal"],
+  src: "./fonts/CormorantGaramond-Variable-Latin.woff2",
+  weight: "300 700",
+  style: "normal",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const notoSansSinhala = Noto_Sans_Sinhala({
+const notoSansSinhala = localFont({
   variable: "--font-noto-sinhala",
-  subsets: ["sinhala"],
-  weight: ["400", "500", "600", "700"],
+  src: "./fonts/NotoSansSinhala-Variable-Sinhala.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  // Sinhala letters only, so other text never downloads it
+  declarations: [{ prop: "unicode-range", value: "U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4" }],
+  preload: false,
 });
 
 const siteUrl = "https://ceylonittours.com";
