@@ -52,8 +52,8 @@ export function Itinerary({ stops }: { stops: Stop[] }) {
                 )}
                 <StopIcon type={type} number={numbered[i]} />
                 <div className="min-w-0 pt-1">
-                  {type === "pickup" && <p className="text-xs font-semibold tracking-wide text-slate uppercase">Pickup location</p>}
-                  {type === "end" && <p className="text-xs font-semibold tracking-wide text-slate uppercase">Arrive back at</p>}
+                  {type === "pickup" && <p className="text-xs font-semibold tracking-wide text-slate uppercase">Pickup</p>}
+                  {type === "end" && <p className="text-xs font-semibold tracking-wide text-slate uppercase">Drop-off</p>}
                   <p className={cn("text-midnight", type === "transport" ? "text-sm" : "font-semibold")}>{stop.title}</p>
                   {(stop.detail || stop.duration || stop.admission) && (
                     <p className="text-sm text-slate">
