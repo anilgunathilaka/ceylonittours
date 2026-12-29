@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   countFilters,
+  destinationToursHref,
   durationLabels,
   filterKey,
   filterOptions,
@@ -123,5 +124,16 @@ describe("filters in the URL", () => {
 
   it("ignores nonsense", () => {
     expect(readFilters(new URLSearchParams("min=abc&max=-5&rating=99&place=,,"))).toEqual(NO_FILTERS);
+  });
+});
+
+describe("destinationToursHref", () => {
+  it("opens the tours page showing only that destination's tours", () => {
+    const names = { "nuwara-eliya": "Nuwara Eliya", kandy: "Kandy", ttest: "Sigiriya" };
+    const tours = Object.keys(names).map((slug) => tour({ slug, destinationSlugs: [slug] }));
+    for (const [slug, name] of Object.entries(names)) {
+      const filters = readFilters(new URL(destinationToursHref(name), "https://example.com").searchParams);
+      expect(tours.filter((t) => matchesFilters(t, filters, names)).map((t) => t.slug)).toEqual([slug]);
+    }
   });
 });

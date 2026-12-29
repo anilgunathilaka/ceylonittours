@@ -63,6 +63,9 @@ export const filterKey = (label: string) =>
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "");
 
+/** The tour packages page showing only tours that visit this destination */
+export const destinationToursHref = (name: string) => `/tour-packages?place=${encodeURIComponent(filterKey(name))}`;
+
 // --- Working out a tour's filters from its other details ---------------------
 
 /** "HH:MM" start times -> start time labels */

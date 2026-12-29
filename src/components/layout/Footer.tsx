@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { FooterColumn } from "@/components/layout/FooterColumn";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { getDestinations } from "@/lib/content";
+import { destinationToursHref } from "@/lib/tour-filters";
 import { FacebookIcon, InstagramIcon, XIcon } from "@/components/ui/SocialIcons";
 
 const quickLinks = [
@@ -67,7 +68,7 @@ export async function Footer() {
                 <ul className="space-y-2 text-sm">
                   {destinations.slice(0, 6).map((d) => (
                     <li key={d.slug}>
-                      <Link href="/destinations" className={linkClass}>
+                      <Link href={destinationToursHref(d.name)} className={linkClass}>
                         {d.name}
                       </Link>
                     </li>

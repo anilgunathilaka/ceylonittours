@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -35,11 +36,11 @@ export function GalleryClient({ images }: { images: GalleryImage[] }) {
           <div className="columns-2 gap-4 sm:columns-3 [&>*]:mb-4">
             {images.map((item, i) => (
               <button
-                key={item.location + i}
+                key={item.href}
                 type="button"
                 onClick={() => setActiveIndex(i)}
                 className="group relative block w-full overflow-hidden rounded-2xl break-inside-avoid focus-visible:outline-2 focus-visible:outline-secondary"
-                aria-label={`Open photo of ${item.location} in gallery viewer`}
+                aria-label={`Open photo of ${item.caption} in gallery viewer`}
               >
                 <Image
                   src={item.image.url}
@@ -50,9 +51,9 @@ export function GalleryClient({ images }: { images: GalleryImage[] }) {
                   className="h-auto w-full object-cover transition-transform duration-500 ease-out-luxury group-hover:scale-105"
                 />
                 <div className="absolute inset-0 flex items-end bg-gradient-to-t from-midnight/70 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span className="flex items-center gap-1.5 text-sm font-medium text-white">
-                    <Expand size={14} />
-                    {item.location}
+                  <span className="flex items-center gap-1.5 text-left text-sm font-medium text-white">
+                    <Expand size={14} className="shrink-0" />
+                    {item.caption}
                   </span>
                 </div>
               </button>
@@ -70,7 +71,7 @@ export function GalleryClient({ images }: { images: GalleryImage[] }) {
             className="fixed inset-0 z-[100] flex items-center justify-center bg-midnight/95 p-4 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
-            aria-label={`Photo of ${images[activeIndex].location}`}
+            aria-label={`Photo of ${images[activeIndex].caption}`}
           >
             <button
               type="button"
@@ -106,7 +107,10 @@ export function GalleryClient({ images }: { images: GalleryImage[] }) {
                 className="mx-auto max-h-[80vh] w-auto rounded-xl object-contain"
               />
               <p className="mt-3 text-center text-sm font-medium text-white/80">
-                {images[activeIndex].location}
+                {images[activeIndex].caption}
+                <Link href={images[activeIndex].href} className="ml-3 font-semibold text-white underline underline-offset-4 hover:text-secondary">
+                  View tour
+                </Link>
               </p>
             </motion.div>
 

@@ -9,6 +9,7 @@ import { A11y } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { destinationToursHref } from "@/lib/tour-filters";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Destination } from "@/types";
 
@@ -286,9 +287,9 @@ export function PopularDestinationsClient({ destinations }: { destinations: Dest
                     </button>
                   </div>
                   <Link
-                    href="/destinations"
+                    href={destinationToursHref(destination.name)}
                     onClick={onCtaClick}
-                    aria-label={`Explore ${destination.name}`}
+                    aria-label={`Tours to ${destination.name}`}
                     className="mt-2 rounded-full bg-accent px-7 py-3 text-center text-sm font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:bg-accent-dark"
                   >
                     {destination.name}
@@ -305,7 +306,7 @@ export function PopularDestinationsClient({ destinations }: { destinations: Dest
         {ordered.map((destination) => (
           <Link
             key={destination.slug}
-            href="/destinations"
+            href={destinationToursHref(destination.name)}
             className="relative my-3.5 block h-[116px] overflow-hidden rounded-2xl sm:h-[256px]"
           >
             <Image

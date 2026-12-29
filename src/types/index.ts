@@ -164,5 +164,7 @@ export interface Stat {
 
 export interface GalleryImage {
   image: ContentImage;
-  location: string;
+  /** Title of the tour the photo belongs to */
+  caption: string;
+  href: string;
 }
