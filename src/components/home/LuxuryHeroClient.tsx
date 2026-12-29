@@ -304,9 +304,8 @@ export function LuxuryHeroClient({
   const router = useRouter();
   const [destination, setDestination] = useState("");
   const [date, setDate] = useState("");
-  const [weather, setWeather] = useState<DestinationWeather | null>(null);
-  const [weatherLoading, setWeatherLoading] = useState(false);
-  const [weatherError, setWeatherError] = useState<string | null>(null);
+  // Result for one place and date; anything else on screen means it is still loading
+  const [weather, setWeather] = useState<{ key: string; result: DestinationWeather | null } | null>(null);
   const [slideIndex, setSlideIndex] = useState(0);
 
   useEffect(() => {
@@ -322,29 +321,20 @@ export function LuxuryHeroClient({
     setSlideIndex((i) => (i - 1 + heroSlides.length) % heroSlides.length);
   }
 
-  function handleDestinationChange(value: string) {
-    setDestination(value);
-    setWeather(null);
-    setWeatherError(null);
-  }
-
-  async function handleCheckWeather() {
-    if (!destination) {
-      setWeatherError("Select a destination first");
-      return;
-    }
-
-    setWeatherLoading(true);
-    setWeatherError(null);
-    try {
-      const result = await fetchDestinationWeather(destinations.find((d) => d.slug === destination)?.name ?? destination);
-      setWeather(result);
-    } catch {
-      setWeatherError("Weather unavailable");
-    } finally {
-      setWeatherLoading(false);
-    }
-  }
+  const placeName = destinations.find((d) => d.slug === destination)?.name ?? "";
+  const weatherKey = placeName && date ? `${placeName}|${date}` : "";
+  useEffect(() => {
+    if (!weatherKey) return;
+    let current = true;
+    fetchDestinationWeather(placeName, date).then(
+      (result) => current && setWeather({ key: weatherKey, result }),
+      () => current && setWeather({ key: weatherKey, result: null }),
+    );
+    return () => {
+      current = false;
+    };
+  }, [weatherKey, placeName, date]);
+  const forecast = weather?.key === weatherKey ? weather.result : undefined;
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();
@@ -378,29 +368,7 @@ export function LuxuryHeroClient({
             onSubmit={handleSearch}
             className="relative z-20 flex flex-col gap-3 rounded-[14px] bg-white p-5 lg:flex-row lg:items-stretch"
           >
-            <DestinationDropdown value={destination} onChange={handleDestinationChange} destinations={destinations} />
-
-            <button
-              type="button"
-              onClick={handleCheckWeather}
-              className="flex min-w-0 flex-1 cursor-pointer flex-col items-start justify-center gap-0.5 rounded-[10px] border border-[#d0d0d0] bg-white px-5 py-3.5 text-left"
-            >
-              <span className="text-[13px] leading-none font-bold text-black">Weather</span>
-              <span className="mt-1 flex items-center gap-1.5 text-[14px] leading-tight">
-                {weatherLoading ? (
-                  <span className="text-[#8c8c8c]">Checking…</span>
-                ) : weather ? (
-                  <span className="flex items-center gap-1.5 text-black">
-                    <CloudSun size={14} className="shrink-0 text-[#f88379]" />
-                    {weather.tempC}°C · {weather.description}
-                  </span>
-                ) : weatherError ? (
-                  <span className="text-[#c0392b]">{weatherError}</span>
-                ) : (
-                  <span className="text-[#8c8c8c]">Check forecast</span>
-                )}
-              </span>
-            </button>
+            <DestinationDropdown value={destination} onChange={setDestination} destinations={destinations} />
 
             <DateField
               label="Check in"
@@ -408,6 +376,29 @@ export function LuxuryHeroClient({
               onChange={setDate}
               className="rounded-[10px] border border-[#d0d0d0] bg-white px-5 py-3.5"
             />
+
+            <div
+              aria-live="polite"
+              className="flex min-w-0 flex-1 flex-col items-start justify-center gap-0.5 rounded-[10px] border border-[#d0d0d0] bg-white px-5 py-3.5 text-left"
+            >
+              <span className="text-[13px] leading-none font-bold text-black">
+                {forecast?.kind === "typical" ? "Usual weather" : "Weather"}
+              </span>
+              <span className="mt-1 text-[14px] leading-tight">
+                {!weatherKey ? (
+                  <span className="text-[#8c8c8c]">{placeName ? "Select a date" : date ? "Select a region" : "Select region and date"}</span>
+                ) : forecast ? (
+                  <span className="flex items-center gap-1.5 text-black">
+                    <CloudSun size={14} className="shrink-0 text-[#f88379]" />
+                    {forecast.tempC}°C · {forecast.description}
+                  </span>
+                ) : forecast === null ? (
+                  <span className="text-[#8c8c8c]">Weather unavailable</span>
+                ) : (
+                  <span className="text-[#8c8c8c]">Checking…</span>
+                )}
+              </span>
+            </div>
 
             <div className="flex shrink-0 items-center">
               <button
