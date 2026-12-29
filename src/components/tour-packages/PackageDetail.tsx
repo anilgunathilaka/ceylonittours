@@ -15,7 +15,7 @@ import { ShareButton } from "@/components/tour-packages/ShareButton";
 import { SectionNav } from "@/components/tour-packages/SectionNav";
 import { ViewTracker } from "@/components/tour-packages/ViewTracker";
 import { WishlistButton } from "@/components/tour-packages/WishlistButton";
-import { CANCELLATION_POLICY_LABELS, FOOD_LABELS, GUIDE_TYPE_LABELS } from "@/lib/cms/config";
+import { ROUND_TOUR_CATEGORY, CANCELLATION_POLICY_LABELS, FOOD_LABELS, GUIDE_TYPE_LABELS } from "@/lib/cms/config";
 import { formatDisplayDate } from "@/lib/date";
 import type { getApprovedReviews } from "@/lib/reviews";
 import { cn, formatCurrency } from "@/lib/utils";
@@ -327,7 +327,7 @@ export function PackageDetail({
 
             {pkg.itinerary && pkg.itinerary.length > 0 && (
               <Section id="itinerary" title="Itinerary" layout="top">
-                <Itinerary stops={pkg.itinerary} />
+                <Itinerary stops={pkg.itinerary} showPlaces={pkg.category === ROUND_TOUR_CATEGORY} />
                 <p className="mt-4 text-xs text-slate">For reference only. Itineraries are subject to change.</p>
               </Section>
             )}

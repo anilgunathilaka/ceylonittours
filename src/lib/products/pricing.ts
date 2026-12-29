@@ -23,6 +23,11 @@ export function guestCategories(option: Pick<PricedOption, "pricingMode" | "pric
   return [{ category: "participant", label: "Participants", price: 0 }];
 }
 
+/** Unit shown next to a tour's "from" price on cards: per group only when every option is priced that way. */
+export function cardPriceUnit(options: { pricingMode: string }[]): "person" | "group" {
+  return options.length > 0 && options.every((o) => o.pricingMode === "per_group") ? "group" : "person";
+}
+
 /** Percentage change for the season that covers `date` (YYYY-MM-DD); the first matching season wins. */
 export function seasonAdjustment(seasons: Season[], date?: string) {
   if (!date) return 0;

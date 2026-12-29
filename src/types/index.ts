@@ -46,6 +46,8 @@ export interface TourPackage {
   /** Human duration label for hour-based or range-based tours, e.g. "7.5–8 hours" */
   durationLabel?: string;
   price: number;
+  /** What the price covers; "group" when every bookable option is priced per group */
+  priceUnit?: "person" | "group";
   originalPrice?: number;
   rating?: number;
   reviewCount?: number;
@@ -71,6 +73,8 @@ export interface TourPackage {
     duration?: string;
     admission?: "included" | "free" | "extra_fee" | "optional";
     note?: string;
+    /** Places inside this stop, one per line, e.g. everything visited on "Day 01" */
+    subStops?: string;
     lat?: number;
     lng?: number;
   }[];

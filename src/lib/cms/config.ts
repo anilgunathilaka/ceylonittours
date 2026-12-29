@@ -31,6 +31,9 @@ export const TOUR_CATEGORIES = [
   "Watersports",
 ] as const;
 
+/** The category behind "Round Tour" in the menu; only these tours list places per itinerary day */
+export const ROUND_TOUR_CATEGORY: (typeof TOUR_CATEGORIES)[number] = "Multi-Day Tours";
+
 export const MEETING_TYPES = ["meeting_point", "pickup", "both"] as const;
 export const MEETING_TYPE_LABELS: Record<(typeof MEETING_TYPES)[number], string> = {
   meeting_point: "Customers go to a meeting point",
@@ -89,8 +92,8 @@ type BaseField = {
 };
 
 export type SubField =
-  | { name: string; label: string; kind: "text" | "textarea" | "number" | "checkbox"; required?: boolean }
-  | { name: string; label: string; kind: "select"; options: readonly string[]; labels?: Record<string, string>; required?: boolean };
+  | { name: string; label: string; kind: "text" | "textarea" | "number" | "checkbox"; required?: boolean; /** Shown only while the item has this category */ onlyForCategory?: string }
+  | { name: string; label: string; kind: "select"; options: readonly string[]; labels?: Record<string, string>; required?: boolean; onlyForCategory?: string };
 
 export const ITINERARY_TYPES = ["pickup", "transport", "stop", "end"] as const;
 export const ITINERARY_TYPE_LABELS: Record<(typeof ITINERARY_TYPES)[number], string> = {
@@ -278,10 +281,11 @@ export const CONTENT_CONFIG: Record<ContentType, ContentTypeConfig> = {
             kind: "objectList",
             name: "itinerary",
             label: "Itinerary",
-            help: "In order, from pickup to drop-off. Add coordinates to show the stop on the route map.",
+            help: "In order, from pickup to drop-off. For round tours (category “Multi-Day Tours”), add one “Stop / visit” per day (e.g. “Day 01”) and list its places one per line. Add coordinates to show the stop on the route map.",
             fields: [
               { name: "type", label: "Type", kind: "select", options: ITINERARY_TYPES, labels: ITINERARY_TYPE_LABELS },
               { name: "title", label: "Name", kind: "text", required: true },
+              { name: "subStops", label: "Places on this day (one per line)", kind: "textarea", onlyForCategory: ROUND_TOUR_CATEGORY },
               { name: "detail", label: "Activity", kind: "text" },
               { name: "duration", label: "Duration", kind: "text" },
               { name: "admission", label: "Admission", kind: "select", options: ADMISSION_TYPES, labels: ADMISSION_LABELS },

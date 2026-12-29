@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { applyDiscount, type TourDiscount } from "@/lib/products/pricing";
+import { applyDiscount, cardPriceUnit, type TourDiscount } from "@/lib/products/pricing";
 import { sriLankaToday } from "@/lib/products/slots";
 import { durationLabels, FEATURES, startTimeLabels } from "@/lib/tour-filters";
 import { prisma } from "@/lib/db";
@@ -93,6 +93,7 @@ export const getDatabasePackages = unstable_cache(
         where: { active: true },
         select: {
           packageSlug: true,
+          pricingMode: true,
           durationLabel: true,
           isPrivate: true,
           pickupIncluded: true,
@@ -104,6 +105,7 @@ export const getDatabasePackages = unstable_cache(
     ]);
     return rows.map((p) => ({
       filters: packageFilters(p, options.filter((o) => o.packageSlug === p.slug)),
+      priceUnit: cardPriceUnit(options.filter((o) => o.packageSlug === p.slug)),
       slug: p.slug,
       productNumber: p.productNumber,
       title: p.title,
@@ -167,7 +169,7 @@ export const getDatabasePackages = unstable_cache(
         .map((q) => ({ question: q.question!, required: q.required === true })),
     }));
   },
-  ["cms-tour-packages-v2"],
+  ["cms-tour-packages-v3"],
   CACHE,
 );
 

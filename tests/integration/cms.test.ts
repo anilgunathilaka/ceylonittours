@@ -104,6 +104,15 @@ describe("admin content", () => {
     expect(pkg.durationDays).toBeUndefined();
   });
 
+  it("keeps the places listed inside an itinerary day", async () => {
+    const subStops = "Asgiriya Stupa\nWood Carving Workshop";
+    await saveAs(packageForm({ itinerary: JSON.stringify([{ type: "stop", title: "Day 01", subStops }]) }));
+    const [pkg] = await getDatabasePackages();
+    expect(pkg.itinerary).toEqual([{ type: "stop", title: "Day 01", subStops }]);
+    const row = await prisma.tourPackage.findUniqueOrThrow({ where: { slug: "kandy-to-ella" } });
+    expect(toFormValues("tour-packages", row).itinerary).toEqual([{ type: "stop", title: "Day 01", subStops }]);
+  });
+
   it("saves the filters the admin ticked and shows them again in the form", async () => {
     const data = packageForm();
     for (const interest of ["Nature", "Train rides"]) data.append("filterInterests", interest);
