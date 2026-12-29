@@ -94,7 +94,7 @@ export function FeaturedPackageCard({ pkg }: { pkg: TourPackage }) {
           </div>
         </div>
         <div className="text-right text-xs text-slate">
-          per person
+          per {pkg.priceUnit ?? "person"}
           {hasDiscount && (
             <span className="mt-1 block rounded-full bg-nature/10 px-2 py-0.5 font-semibold text-nature">
               Save {discountPercent}%

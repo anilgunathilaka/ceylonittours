@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Car, ChevronDown, Flag, MapPin } from "lucide-react";
 import { ADMISSION_LABELS } from "@/lib/cms/config";
 import { RouteMap, type RoutePoint } from "@/components/tour-packages/RouteMap";
+import { subStopLines } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
 import type { TourPackage } from "@/types";
 
@@ -12,7 +13,7 @@ type Stop = NonNullable<TourPackage["itinerary"]>[number];
 const COLLAPSED = 5;
 
 /** Timeline of pickup, travel legs and stops, with a route map when stops have coordinates. */
-export function Itinerary({ stops }: { stops: Stop[] }) {
+export function Itinerary({ stops, showPlaces = false }: { stops: Stop[]; /** List the places inside each day (round tours) */ showPlaces?: boolean }) {
   const [expanded, setExpanded] = useState(stops.length <= COLLAPSED + 1);
   const shown = expanded ? stops : stops.slice(0, COLLAPSED);
 
@@ -39,6 +40,7 @@ export function Itinerary({ stops }: { stops: Stop[] }) {
           {shown.map((stop, i) => {
             const type = stop.type ?? "stop";
             const last = i === shown.length - 1 && expanded;
+            const places = showPlaces ? subStopLines(stop.subStops) : [];
             return (
               <li key={i} className="relative flex gap-4 pb-5">
                 {!last && (
@@ -66,6 +68,18 @@ export function Itinerary({ stops }: { stops: Stop[] }) {
                     </p>
                   )}
                   {stop.note && <p className="text-xs text-secondary">{stop.note}</p>}
+                  {places.length > 0 && (
+                    <ul className="mt-1.5 flex flex-col gap-1">
+                      {places.map((place, n) => (
+                        <li key={n} className="flex gap-2 text-sm text-midnight">
+                          <span aria-hidden className="text-accent">
+                            –
+                          </span>
+                          <span className="min-w-0 break-words">{place}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </li>
             );

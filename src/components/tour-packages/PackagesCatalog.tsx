@@ -262,7 +262,7 @@ function CatalogView({
                     <span className="text-sm text-slate line-through">{formatCurrency(pkg.originalPrice)}</span>
                   )}
                   <span className="text-lg font-semibold text-midnight">{formatCurrency(pkg.price)}</span>
-                  <span className="text-xs text-slate">/ person</span>
+                  <span className="text-xs text-slate">/ {pkg.priceUnit ?? "person"}</span>
                 </div>
                 <Button href={`/tour-packages/${pkg.slug}`} variant="outlineDark" size="sm">
                   View Details

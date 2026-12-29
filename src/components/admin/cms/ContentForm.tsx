@@ -139,6 +139,9 @@ export function ContentForm({
   const [slugTouched, setSlugTouched] = useState(Boolean(id) || slug !== "");
   const slugSource = slugField?.kind === "slug" ? slugField.from : undefined;
 
+  // Some itinerary boxes depend on the chosen category
+  const [category, setCategory] = useState(String(values.category ?? ""));
+
   // Submit through a transition instead of the `action` prop: React resets uncontrolled forms
   // after an action, which would wipe everything the admin typed when validation fails.
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -201,6 +204,7 @@ export function ContentForm({
         const target = event.target as HTMLInputElement;
         if (slugSource && target.name === slugSource && !slugTouched)
           setSlug(slugify(target.value));
+        if (target.name === "category") setCategory(target.value);
         scheduleMeasure();
       }}
       onChange={scheduleMeasure}
@@ -315,6 +319,7 @@ export function ContentForm({
                     value={values[field.name]}
                     values={values}
                     options={options}
+                    category={category}
                     error={errors[field.name]}
                     slug={{
                       value: slug,
@@ -386,6 +391,7 @@ function FieldInput({
   value,
   values,
   options,
+  category,
   error,
   slug,
   onUploading,
@@ -395,6 +401,7 @@ function FieldInput({
   value: FormValues[string];
   values: FormValues;
   options: Options;
+  category: string;
   error?: string;
   slug: { value: string; onChange: (value: string) => void };
   onUploading: (delta: number) => void;
@@ -603,7 +610,9 @@ function FieldInput({
       control = (
         <ObjectListInput
           name={field.name}
-          fields={field.fields}
+          fields={field.fields.filter(
+            (sub) => !sub.onlyForCategory || sub.onlyForCategory === category,
+          )}
           initial={value as ObjectRow[]}
         />
       );
