@@ -7,7 +7,7 @@ import { packages } from "@/lib/data/packages";
 import { experiences } from "@/lib/data/experiences";
 import { testimonials } from "@/lib/data/testimonials";
 import { blogPosts } from "@/lib/data/blog";
-import { galleryImages } from "@/lib/data/gallery";
+import { galleryFromPackages } from "@/lib/gallery";
 import { stats, whyChooseUs, travelProcess } from "@/lib/data/stats";
 import {
   getDatabaseBlogPosts,
@@ -59,11 +59,11 @@ export async function getLatestBlogPosts(limit = 3) {
   return all.slice(0, limit);
 }
 
-// Not managed in the admin area — local data only.
 export async function getGalleryImages() {
-  return galleryImages;
+  return galleryFromPackages(await getFeaturedPackages());
 }
 
+// Not managed in the admin area — local data only.
 export async function getStats() {
   return stats;
 }

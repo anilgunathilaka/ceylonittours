@@ -33,6 +33,16 @@ export const photo = {
   mountainLake: "1469474968028-56623f02e42e",
 } as const;
 
+/** "Choose Your Kind of Sri Lanka" cards. Checked on Unsplash: all but the spa tray are labelled as taken in Sri Lanka. */
+export const experiencePhoto = {
+  safariElephant: "1566650576880-6740b03eaad1",
+  teaPlantation: "1544015759-237f87d55ef3",
+  sigiriyaAerial: "1612862862126-865765df2ded",
+  mataraBeach: "1628431104736-8f04a50a8f86",
+  ellaViewpoint: "1517586220462-f5712b9ec531",
+  herbalSpa: "1544161558-d5fa96ee28c6",
+} as const;
+
 export const avatar = {
   woman1: "1494790108377-be9c29b29330",
   man1: "1500648767791-00dcc994a43e",
