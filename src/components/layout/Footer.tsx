@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { FooterColumn } from "@/components/layout/FooterColumn";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
+import { ADDRESS_DISPLAY, PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact-details";
 import { getDestinations } from "@/lib/content";
 import { destinationToursHref } from "@/lib/tour-filters";
 import { FacebookIcon, InstagramIcon, XIcon } from "@/components/ui/SocialIcons";
@@ -79,9 +80,9 @@ export async function Footer() {
               <FooterColumn title="Contact">
                 <ul className="space-y-2 text-sm">
                   <li>
-                    <a href="tel:+94112345678" className={`inline-flex items-center gap-2 ${linkClass}`}>
+                    <a href={PHONE_HREF} className={`inline-flex items-center gap-2 ${linkClass}`}>
                       <Phone size={14} aria-hidden />
-                      +94 11 234 5678
+                      {PHONE_DISPLAY}
                     </a>
                   </li>
                   <li>
@@ -92,7 +93,7 @@ export async function Footer() {
                   </li>
                   <li className="flex items-start gap-2">
                     <MapPin size={14} className="mt-[3px] shrink-0" aria-hidden />
-                    No. 42, Galle Road, Colombo 03, Sri Lanka
+                    {ADDRESS_DISPLAY}
                   </li>
                 </ul>
               </FooterColumn>
