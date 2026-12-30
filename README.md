@@ -102,6 +102,19 @@ npm test
 
 The test config refuses to run if `TEST_DATABASE_URL` points at the same server as `DATABASE_URL` in `.env.local`.
 
+## Branches
+
+| Branch | Site |
+| --- | --- |
+| `main` | https://ceylonittours.com (live) |
+| `develop` | https://dev.ceylonittours.com |
+
+1. Branch from `develop`, then build and test locally.
+2. Open a pull request into `develop` and check the dev site.
+3. When it passes, open a pull request from `develop` into `main` and check the live site.
+
+`main` is protected: it only changes through a pull request.
+
 ## Production
 
 ```bash

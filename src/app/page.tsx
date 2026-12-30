@@ -38,11 +38,6 @@ const jsonLd = {
     addressCountry: "LK",
   },
   telephone: "+94112345678",
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "2400",
-  },
 };
 
 export default function Home() {
