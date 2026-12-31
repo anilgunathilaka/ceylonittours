@@ -138,7 +138,7 @@ const sections: LegalSection[] = [
         We keep your account details while your account is open. We keep booking records and messages, including those
         from our contact form, for as long as we need them to answer you, run your trip, settle any questions about it and meet our legal and
         tax duties. After that, we delete them or remove the details that identify
-        you.
+        you. We keep your email address for trip ideas and offers until you ask us to stop.
       </p>
     ),
   },

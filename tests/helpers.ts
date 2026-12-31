@@ -6,6 +6,7 @@ export async function resetDatabase() {
   if (process.env.TEST_DATABASE_GUARD !== "1") {
     throw new Error("Refusing to reset: not running under the guarded test configuration");
   }
+  await prisma.subscriber.deleteMany();
   await prisma.enquiry.deleteMany();
   await prisma.packageView.deleteMany();
   await prisma.specialOffer.deleteMany();
