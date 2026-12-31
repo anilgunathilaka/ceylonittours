@@ -4,6 +4,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { ADDRESS_DISPLAY, PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact-details";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -15,8 +16,8 @@ const contactMethods = [
   {
     icon: Phone,
     label: "Call or WhatsApp",
-    value: "+94 11 234 5678",
-    href: "tel:+94112345678",
+    value: PHONE_DISPLAY,
+    href: PHONE_HREF,
   },
   {
     icon: Mail,
@@ -27,7 +28,7 @@ const contactMethods = [
   {
     icon: MapPin,
     label: "Office",
-    value: "No. 42, Galle Road, Colombo 03, Sri Lanka",
+    value: ADDRESS_DISPLAY,
     href: undefined,
   },
 ];

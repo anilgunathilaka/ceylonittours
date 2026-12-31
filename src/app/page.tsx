@@ -11,6 +11,7 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { Gallery } from "@/components/home/Gallery";
 import { LatestBlogs } from "@/components/home/LatestBlogs";
 import { CTASection } from "@/components/home/CTASection";
+import { ADDRESS, PHONE_E164 } from "@/lib/contact-details";
 
 export const metadata: Metadata = {
   title: "Tailor-Made Sri Lanka Tours & Travel Packages",
@@ -32,12 +33,12 @@ const jsonLd = {
   },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "No. 42, Galle Road",
-    addressLocality: "Colombo",
-    addressRegion: "Western Province",
-    addressCountry: "LK",
+    streetAddress: ADDRESS.street,
+    addressLocality: ADDRESS.city,
+    addressRegion: ADDRESS.region,
+    addressCountry: ADDRESS.countryCode,
   },
-  telephone: "+94112345678",
+  telephone: PHONE_E164,
 };
 
 export default function Home() {
