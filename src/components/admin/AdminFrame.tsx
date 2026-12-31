@@ -13,6 +13,7 @@ import {
   Inbox,
   LayoutGrid,
   LogOut,
+  MailPlus,
   Megaphone,
   Menu,
   MessagesSquare,
@@ -34,6 +35,7 @@ const NAV: NavGroup[] = [
       { href: "/admin/bookings/pickups", label: "Pickup planner", icon: Bus },
       { href: "/admin/bookings/messages", label: "Message customers", icon: MessagesSquare },
       { href: "/admin/messages", label: "Website messages", icon: Inbox, badge: "messages" },
+      { href: "/admin/subscribers", label: "Subscribers", icon: MailPlus },
     ],
   },
   {

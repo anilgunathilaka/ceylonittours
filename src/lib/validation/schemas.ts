@@ -11,7 +11,7 @@ export type TourSearchInput = z.input<typeof tourSearchSchema>;
 export type TourSearchValues = z.output<typeof tourSearchSchema>;
 
 export const newsletterSchema = z.object({
-  email: z.string().min(1, "Email is required").email("Enter a valid email address"),
+  email: z.string().trim().min(1, "Email is required").email("Enter a valid email address").max(254),
 });
 
 export type NewsletterValues = z.infer<typeof newsletterSchema>;
