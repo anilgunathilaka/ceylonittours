@@ -137,8 +137,9 @@ export async function Footer() {
             </div>
           </div>
 
-          {/* Full-width wordmark: SVG text stretched edge to edge at any screen width */}
-          <svg viewBox="0 0 1000 80" className="mt-10 block h-auto w-full overflow-visible" role="img" aria-label="Ceylon IT Tours">
+          {/* Full-width wordmark: SVG text stretched edge to edge at any screen width. The space below it on small
+              screens keeps it clear of the WhatsApp button. */}
+          <svg viewBox="0 0 1000 80" className="mt-10 mb-20 block h-auto w-full overflow-visible lg:mb-0" role="img" aria-label="Ceylon IT Tours">
             <text
               x="0"
               y="76"
