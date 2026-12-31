@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronsRight } from "lucide-react";
-import { cn, formatCurrency } from "@/lib/utils";
+import { cn, formatCurrency, formatDuration } from "@/lib/utils";
 import type { TourPackage } from "@/types";
 
 const fade = "transition-all duration-500 ease-out-luxury";
@@ -12,8 +12,7 @@ const fade = "transition-all duration-500 ease-out-luxury";
  */
 export function FeaturedPackageCard({ pkg }: { pkg: TourPackage }) {
   const detailHref = `/tour-packages/${pkg.slug}`;
-  const duration = pkg.durationLabel ?? `${pkg.durationDays} days / ${pkg.durationNights} nights`;
-  const meta = [duration, pkg.groupSize];
+  const meta = [formatDuration(pkg), pkg.groupSize].filter((item) => item !== undefined);
   const hasDiscount = pkg.originalPrice !== undefined && pkg.originalPrice > pkg.price;
   const discountPercent = hasDiscount ? Math.round(100 - (pkg.price / pkg.originalPrice!) * 100) : 0;
 

@@ -20,18 +20,8 @@ import {
   writeFilters,
   type TourFilters,
 } from "@/lib/tour-filters";
-import { cn, formatCurrency } from "@/lib/utils";
+import { cn, formatCurrency, formatDuration } from "@/lib/utils";
 import type { TourCategory, TourPackage } from "@/types";
-
-const badgeTone = {
-  "Best Seller": "accent",
-  Luxury: "gold",
-  New: "nature",
-  "Family Friendly": "primary",
-  "Top Pick": "accent",
-  "Top Rated": "gold",
-  "New Activity": "nature",
-} as const;
 
 /** Category buttons above the tours, in this order. Tours in other categories are under "All Tours" and the filters. */
 const CATEGORY_BUTTONS: TourCategory[] = ["Day Trips", "City Tours", "Multi-Day Tours", "Transfers"];
@@ -223,7 +213,7 @@ function CatalogView({
                 className="object-cover transition-transform duration-500 ease-out-luxury group-hover:scale-105"
               />
               {pkg.badge && (
-                <Badge tone={badgeTone[pkg.badge]} className="absolute top-4 left-4">
+                <Badge tone="white" className="absolute top-4 left-4">
                   {pkg.badge}
                 </Badge>
               )}
@@ -251,10 +241,12 @@ function CatalogView({
 
               {pkg.rating !== undefined && <Rating value={pkg.rating} reviewCount={pkg.reviewCount} />}
 
-              <div className="flex items-center gap-1.5 text-sm text-slate">
-                <Clock size={15} className="text-primary" />
-                {pkg.durationLabel ?? `${pkg.durationDays}D / ${pkg.durationNights}N`}
-              </div>
+              {formatDuration(pkg) && (
+                <div className="flex items-center gap-1.5 text-sm text-slate">
+                  <Clock size={15} className="text-primary" />
+                  {formatDuration(pkg)}
+                </div>
+              )}
 
               <div className="mt-auto flex items-center justify-between border-t border-border pt-4">
                 <div className="flex items-baseline gap-2">
