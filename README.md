@@ -39,6 +39,7 @@ See `.env.example`. Summary:
 | `AUTH_SECRET` | yes | `npx auth secret` |
 | `AUTH_URL` | production | Public site URL, used for links in emails |
 | `COMING_SOON` | optional | `true` shows visitors only the "Coming Soon" page (preview it at `/coming-soon`) |
+| `SITE_DOWN` | optional | `true` takes every page down, admin and login included. For the dev site between updates |
 | `ADMIN_EMAILS` | for admins | Comma-separated; case-insensitive |
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | optional | Google button is hidden when unset |
 | `RESEND_API_KEY` / `EMAIL_FROM` | optional | Without a key, emails are skipped (logged) and everything else still works |
