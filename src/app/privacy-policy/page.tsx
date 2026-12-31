@@ -135,8 +135,9 @@ const sections: LegalSection[] = [
     title: "How long we keep it",
     body: (
       <p>
-        We keep your account details while your account is open. We keep booking records and messages for as long as we need them to run your
-        trip, settle any questions about it and meet our legal and tax duties. After that, we delete them or remove the details that identify
+        We keep your account details while your account is open. We keep booking records and messages, including those
+        from our contact form, for as long as we need them to answer you, run your trip, settle any questions about it and meet our legal and
+        tax duties. After that, we delete them or remove the details that identify
         you.
       </p>
     ),

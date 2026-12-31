@@ -10,6 +10,7 @@ import {
   CalendarCheck,
   CalendarCog,
   ExternalLink,
+  Inbox,
   LayoutGrid,
   LogOut,
   Megaphone,
@@ -22,7 +23,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type NavItem = { href: string; label: string; icon: LucideIcon; badge?: "bookings" | "reviews" };
+type NavItem = { href: string; label: string; icon: LucideIcon; badge?: "bookings" | "reviews" | "messages" };
 type NavGroup = { label: string; items: NavItem[] };
 
 const NAV: NavGroup[] = [
@@ -32,6 +33,7 @@ const NAV: NavGroup[] = [
       { href: "/admin/bookings", label: "All bookings", icon: CalendarCheck, badge: "bookings" },
       { href: "/admin/bookings/pickups", label: "Pickup planner", icon: Bus },
       { href: "/admin/bookings/messages", label: "Message customers", icon: MessagesSquare },
+      { href: "/admin/messages", label: "Website messages", icon: Inbox, badge: "messages" },
     ],
   },
   {
@@ -72,7 +74,7 @@ export function AdminFrame({
   children,
 }: {
   user: { name: string; email: string };
-  badges: { bookings: number; reviews: number };
+  badges: { bookings: number; reviews: number; messages: number };
   children: ReactNode;
 }) {
   const pathname = usePathname();

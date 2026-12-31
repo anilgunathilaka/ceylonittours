@@ -19,6 +19,21 @@ describe("LKR prices", () => {
     expect(await getLkrRate()).toBeNull();
   });
 
+  it("asks the service once, then remembers the rate for an hour", async () => {
+    const fetchMock = vi.fn(async () => Response.json({ rates: { LKR: 333.82 } }));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.useFakeTimers();
+    try {
+      expect([await getLkrRate(), await getLkrRate()]).toEqual([333.82, 333.82]);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      vi.advanceTimersByTime(60 * 60 * 1000 + 1);
+      await getLkrRate();
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("rounds to the nearest ten rupees", () => {
     expect(formatLkr(50 * 333.82)).toBe("LKR\u00a016,690");
     expect(formatLkr(0)).toBe("LKR\u00a00");
