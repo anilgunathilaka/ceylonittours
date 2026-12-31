@@ -8,7 +8,7 @@ import { newsletterSchema, type NewsletterValues } from "@/lib/validation/schema
 import { cn } from "@/lib/utils";
 
 export function NewsletterForm() {
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error" | "busy">("idle");
   const {
     register,
     handleSubmit,
@@ -23,6 +23,10 @@ export function NewsletterForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
+      if (res.status === 429) {
+        setStatus("busy");
+        return;
+      }
       if (!res.ok) throw new Error("Request failed");
       setStatus("success");
       reset();
@@ -33,7 +37,7 @@ export function NewsletterForm() {
 
   if (status === "success") {
     return (
-      <div className="flex items-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-medium text-midnight">
+      <div role="status" className="flex items-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-medium text-midnight">
         <CheckCircle2 size={18} className="text-nature" />
         You&apos;re subscribed — welcome aboard!
       </div>
@@ -67,8 +71,10 @@ export function NewsletterForm() {
         </button>
       </div>
       {errors.email && <p className="text-xs font-medium text-orange-200">{errors.email.message}</p>}
-      {status === "error" && (
-        <p className="text-xs font-medium text-orange-200">Something went wrong — please try again.</p>
+      {(status === "error" || status === "busy") && (
+        <p role="alert" className="text-xs font-medium text-orange-200">
+          {status === "busy" ? "Too many tries. Please wait a few minutes." : "Your email was not saved. Please try again."}
+        </p>
       )}
     </form>
   );

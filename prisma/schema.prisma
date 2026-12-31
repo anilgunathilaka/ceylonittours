@@ -561,3 +561,13 @@ model Enquiry {
   @@index([handledAt, createdAt])
   @@map("enquiries")
 }
+
+/// Visitors who asked for trip ideas and offers in the footer. Deleted when they ask to stop
+model Subscriber {
+  id        String   @id @default(uuid())
+  /// Always stored lower-cased and trimmed
+  email     String   @unique
+  createdAt DateTime @default(now())
+
+  @@map("subscribers")
+}
