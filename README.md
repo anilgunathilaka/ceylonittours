@@ -82,7 +82,7 @@ Only verified Google emails are accepted. A Google sign-in with the same email a
 ## Resend
 
 Verify your sending domain in Resend, then set `RESEND_API_KEY` and `EMAIL_FROM` (an address on that domain).
-Enquiries go to `hello@ceylonittours.com`; booking confirmations/cancellations go to the customer's account email.
+General enquiries are saved for `/admin/messages` and emailed to `hello@ceylonittours.com`; booking confirmations/cancellations go to the customer's account email.
 
 ## Tests
 

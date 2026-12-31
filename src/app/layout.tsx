@@ -81,6 +81,9 @@ export const metadata: Metadata = {
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
+/** Refresh pages at least this often (6 hours), so the exchange rate in them stays current */
+export const revalidate = 21600;
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lkrRate = await getLkrRate();
 

@@ -8,10 +8,11 @@ import { useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { CalendarDays, CheckCircle2, Mail, MessageSquare, Phone, User } from "lucide-react";
 import { TextField } from "@/components/ui/FormField";
+import { EMAIL, WHATSAPP_NUMBER } from "@/lib/contact-details";
 import { contactSchema, type ContactValues } from "@/lib/validation/schemas";
 
 export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "success" | "error" | "login">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error" | "busy" | "login">("idle");
   const searchParams = useSearchParams();
   const { data: session } = useSession();
   const packageSlug = searchParams.get("package");
@@ -69,6 +70,10 @@ export function ContactForm() {
       });
       if (res.status === 401) {
         setStatus("login");
+        return;
+      }
+      if (res.status === 429) {
+        setStatus("busy");
         return;
       }
       if (!res.ok) throw new Error("Request failed");
@@ -153,9 +158,17 @@ export function ContactForm() {
         </p>
       )}
 
-      {status === "error" && (
-        <p className="text-center text-sm font-medium text-accent-dark">
-          Something went wrong — please try again or email us directly.
+      {(status === "error" || status === "busy") && (
+        <p role="alert" className="text-center text-sm font-medium text-accent-dark">
+          {status === "busy" ? "Too many messages were sent. Please wait a few minutes, or " : "Your message was not sent. Please try again, or "}
+          <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="underline">
+            message us on WhatsApp
+          </a>{" "}
+          or{" "}
+          <a href={`mailto:${EMAIL}`} className="underline">
+            email us
+          </a>
+          .
         </p>
       )}
     </form>
