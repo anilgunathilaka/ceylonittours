@@ -214,7 +214,7 @@ function CatalogView({
       <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((pkg) => (
           <Card key={pkg.slug} className="flex h-full flex-col">
-            <Link href={`/tour-packages/${pkg.slug}`} className="relative block h-48 w-full overflow-hidden bg-border">
+            <Link href={`/tour-packages/${pkg.slug}`} className="relative block aspect-[4/3] w-full overflow-hidden bg-border">
               <Image
                 src={pkg.image.url}
                 alt={pkg.image.alt}
