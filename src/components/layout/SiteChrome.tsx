@@ -2,9 +2,10 @@
 
 import type { ReactNode } from "react";
 import { usePathname, useSelectedLayoutSegment } from "next/navigation";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 
 /**
- * The public header and footer, left out on admin pages (the admin has its own layout)
+ * The public header, footer and WhatsApp button, left out on admin pages (the admin has its own layout)
  * and the coming soon page.
  * Header and footer are rendered on the server and passed in, so they stay server components.
  */
@@ -14,6 +15,9 @@ export function SiteChrome({ header, footer, children }: { header: ReactNode; fo
   const segment = useSelectedLayoutSegment();
   const bare = pathname === "/admin" || pathname.startsWith("/admin/") || segment === "coming-soon";
 
+  // Tour pages have a price bar fixed to the bottom on small screens
+  const hasBottomBar = /^\/tour-packages\/(?!availability$)[^/]+$/.test(pathname);
+
   return (
     <>
       {!bare && header}
@@ -21,6 +25,7 @@ export function SiteChrome({ header, footer, children }: { header: ReactNode; fo
         {children}
       </main>
       {!bare && footer}
+      {!bare && <WhatsAppButton raised={hasBottomBar} />}
     </>
   );
 }
