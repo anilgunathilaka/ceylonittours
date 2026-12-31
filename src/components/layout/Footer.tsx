@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { FooterColumn } from "@/components/layout/FooterColumn";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { ADDRESS_DISPLAY, PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact-details";
+import { legalLinks } from "@/lib/nav";
 import { getDestinations } from "@/lib/content";
 import { destinationToursHref } from "@/lib/tour-filters";
 import { FacebookIcon, InstagramIcon, XIcon } from "@/components/ui/SocialIcons";
@@ -125,7 +126,7 @@ export async function Footer() {
             </div>
             <div className="md:col-span-9 xl:col-span-6">
               <ul className="inline-flex flex-col flex-wrap gap-2 text-sm text-white/80 sm:flex-row sm:gap-5">
-                {quickLinks.map((link) => (
+                {[...quickLinks, ...legalLinks].map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className={linkClass}>
                       {link.label}
