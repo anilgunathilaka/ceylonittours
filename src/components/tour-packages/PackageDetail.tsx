@@ -19,7 +19,7 @@ import { ROUND_TOUR_CATEGORY, CANCELLATION_POLICY_LABELS, FOOD_LABELS, GUIDE_TYP
 import { WHATSAPP_NUMBER } from "@/lib/contact-details";
 import { formatDisplayDate } from "@/lib/date";
 import type { getApprovedReviews } from "@/lib/reviews";
-import { cn, formatCurrency } from "@/lib/utils";
+import { cn, formatCurrency, formatDuration } from "@/lib/utils";
 
 import type { TourPackage } from "@/types";
 
@@ -272,11 +272,9 @@ export function PackageDetail({
                 <QuickFact icon={<ShieldCheck size={18} />} label="Free cancellation" detail={policy ?? "Cancel up to 24 hours in advance for a full refund"} />
               )}
               {payOnArrival && <QuickFact icon={<Wallet size={18} />} label="Reserve now & pay on arrival" detail="Book your spot and pay nothing today" />}
-              <QuickFact
-                icon={<Clock size={18} />}
-                label={`Duration ${pkg.durationLabel ?? `${pkg.durationDays}D / ${pkg.durationNights}N`}`}
-                detail="Check availability to see starting times"
-              />
+              {formatDuration(pkg) && (
+                <QuickFact icon={<Clock size={18} />} label={`Duration ${formatDuration(pkg)}`} detail="Check availability to see starting times" />
+              )}
               {pkg.guideType && pkg.guideType !== "live_guide" ? (
                 <QuickFact icon={<Globe size={18} />} label={GUIDE_TYPE_LABELS[pkg.guideType]} detail={pkg.languages?.join(", ")} />
               ) : (
