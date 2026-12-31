@@ -30,6 +30,11 @@ describe("coming soon mode", () => {
     expect((await visit("/admin/bookings")).headers.get("location")).toContain("/login?callbackUrl=");
   });
 
+  it.each(["/privacy-policy", "/terms-and-conditions"])("keeps %s readable", async (path) => {
+    vi.stubEnv("COMING_SOON", "true");
+    expect((await visit(path)).headers.get("x-middleware-next")).toBe("1");
+  });
+
   it.each(["", "false"])("leaves the website open when COMING_SOON is %j", async (value) => {
     vi.stubEnv("COMING_SOON", value);
     for (const path of ["/", "/tour-packages", "/about"]) {

@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Rating } from "@/components/ui/Rating";
 import { WishlistButton } from "@/components/tour-packages/WishlistButton";
-import { formatCurrency } from "@/lib/utils";
+import { Price } from "@/components/currency/Currency";
 import type { TourPackage } from "@/types";
 
 /** "You might also like" — swipeable row of tour cards with arrows and wishlist hearts. */
@@ -53,8 +53,8 @@ export function RelatedCarousel({ packages }: { packages: TourPackage[] }) {
                   {pkg.rating !== undefined ? <Rating value={pkg.rating} reviewCount={pkg.reviewCount} /> : <span />}
                   <p className="text-right text-sm text-slate">
                     From{" "}
-                    {pkg.originalPrice && pkg.originalPrice > pkg.price && <span className="line-through">{formatCurrency(pkg.originalPrice)}</span>}{" "}
-                    <span className="text-base font-semibold text-accent">{formatCurrency(pkg.price)}</span>
+                    {pkg.originalPrice && pkg.originalPrice > pkg.price && <span className="line-through"><Price usd={pkg.originalPrice} /></span>}{" "}
+                    <span className="text-base font-semibold text-accent"><Price usd={pkg.price} /></span>
                   </p>
                 </div>
               </div>

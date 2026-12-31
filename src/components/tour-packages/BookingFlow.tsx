@@ -23,7 +23,8 @@ import {
 import { formatDisplayDate } from "@/lib/date";
 import { guestCategories, quoteWithBestOffer, type GroupTier, type Offer, type PriceCategory, type PricingMode, type Season } from "@/lib/products/pricing";
 import { addDays, slotStart, sriLankaToday } from "@/lib/products/slots";
-import { cn, formatCurrency } from "@/lib/utils";
+import { Price, useCurrency, UsdPriceNote } from "@/components/currency/Currency";
+import { cn } from "@/lib/utils";
 
 /**
  * Booking flow, GetYourGuide style: participants, date and language are picked in the booking
@@ -714,6 +715,7 @@ function OptionCard({
   onSelect: (time: string) => void;
   onContinue: () => void;
 }) {
+  const { format } = useCurrency();
   const selected = selectedTime !== undefined;
   const [time, setTime] = useState(selectedTime ?? slots[0]?.time ?? "");
   const slot = slots.find((s) => s.time === time) ?? slots[0];
@@ -724,7 +726,7 @@ function OptionCard({
   const breakdown =
     option.pricingMode === "per_group"
       ? `Group of ${priced.totalParticipants}`
-      : priced.lines.map((line) => `${line.count} ${line.label} × ${formatCurrency(line.unitPrice)}`).join(", ");
+      : priced.lines.map((line) => `${line.count} ${line.label} × ${format(line.unitPrice)}`).join(", ");
   const facts = [
     option.durationLabel,
     option.isPrivate ? "Private tour" : "Small group",
@@ -815,15 +817,16 @@ function OptionCard({
 
       <div className="mt-4 border-t border-border pt-4">
         <p className="flex flex-wrap items-baseline gap-x-2">
-          <span className="text-xl font-bold text-midnight">{formatCurrency(priced.total)}</span>
+          <span className="text-xl font-bold text-midnight"><Price usd={priced.total} /></span>
           {save > 0 && (
             <>
-              <span className="text-sm text-slate line-through">{formatCurrency(priced.fullTotal)}</span>
+              <span className="text-sm text-slate line-through"><Price usd={priced.fullTotal} /></span>
               <span className="text-sm font-semibold text-accent-dark">-{save}%</span>
             </>
           )}
         </p>
         <p className="text-sm text-slate">{breakdown}</p>
+        <UsdPriceNote usd={priced.total} />
         <p className="text-xs text-slate">All taxes and fees included</p>
       </div>
 
@@ -1109,14 +1112,15 @@ function DetailsStep({
               <span>
                 {line.count} × {line.label}
               </span>
-              {option.pricingMode === "per_person" && <span>{formatCurrency(line.unitPrice * line.count)}</span>}
+              {option.pricingMode === "per_person" && <span><Price usd={line.unitPrice * line.count} /></span>}
             </li>
           ))}
         </ul>
         <p className="flex items-baseline justify-between border-t border-border pt-3">
           <span className="font-semibold text-midnight">Total</span>
-          <span className="font-display text-2xl font-semibold text-accent">{formatCurrency(total)}</span>
+          <span className="font-display text-2xl font-semibold text-accent"><Price usd={total} /></span>
         </p>
+        <UsdPriceNote usd={total} className="-mt-3 text-right" />
         <p className="flex items-start gap-2 rounded-xl bg-nature/10 px-3 py-2.5 text-sm text-midnight">
           <Wallet size={16} className="mt-0.5 shrink-0 text-nature" /> Pay on arrival — cash or card to your guide on the day.
         </p>
