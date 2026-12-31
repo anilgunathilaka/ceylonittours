@@ -2,6 +2,7 @@ import { PhoneCall } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { sectionTitleClass } from "@/components/ui/SectionHeading";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact-details";
 import { cn } from "@/lib/utils";
 
 export function CTASection() {
@@ -14,8 +15,8 @@ export function CTASection() {
           <Button href="/custom-tour-builder" variant="accent" size="lg">
             Plan My Custom Trip
           </Button>
-          <Button href="tel:+94112345678" variant="outline" size="lg" icon={<PhoneCall size={18} />} iconPosition="left">
-            +94 11 234 5678
+          <Button href={PHONE_HREF} variant="outline" size="lg" icon={<PhoneCall size={18} />} iconPosition="left">
+            {PHONE_DISPLAY}
           </Button>
         </div>
       </Container>

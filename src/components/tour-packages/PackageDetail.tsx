@@ -16,12 +16,11 @@ import { SectionNav } from "@/components/tour-packages/SectionNav";
 import { ViewTracker } from "@/components/tour-packages/ViewTracker";
 import { WishlistButton } from "@/components/tour-packages/WishlistButton";
 import { ROUND_TOUR_CATEGORY, CANCELLATION_POLICY_LABELS, FOOD_LABELS, GUIDE_TYPE_LABELS } from "@/lib/cms/config";
+import { WHATSAPP_NUMBER } from "@/lib/contact-details";
 import { formatDisplayDate } from "@/lib/date";
 import type { getApprovedReviews } from "@/lib/reviews";
 import { cn, formatCurrency } from "@/lib/utils";
 
-/** WhatsApp number for customer questions (same as the contact page), digits only */
-const WHATSAPP_NUMBER = "94112345678";
 import type { TourPackage } from "@/types";
 
 export type PackageBooking = {

@@ -2,11 +2,20 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { safeCallbackUrl } from "@/lib/auth/redirect";
+import { comingSoonEnabled, staysOpen } from "@/lib/coming-soon";
 
 const AUTH_PAGES = ["/login", "/register"];
 
 export async function proxy(req: NextRequest) {
   const { pathname, search, searchParams } = req.nextUrl;
+
+  if (comingSoonEnabled() && !staysOpen(pathname)) {
+    // Temporary redirects, so search engines keep the real addresses
+    return pathname === "/"
+      ? NextResponse.rewrite(new URL("/coming-soon", req.nextUrl.origin))
+      : NextResponse.redirect(new URL("/", req.nextUrl.origin));
+  }
+
   const isAuthPage = AUTH_PAGES.includes(pathname);
   // Tour pages are public; only the booking step (/contact with a package or a chosen date) needs login
   const isPackageBooking = pathname === "/contact" && (searchParams.has("package") || searchParams.has("date"));
@@ -44,5 +53,13 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/contact", "/login", "/register", "/profile/:path*", "/admin/:path*"],
+  matcher: [
+    "/contact",
+    "/login",
+    "/register",
+    "/profile/:path*",
+    "/admin/:path*",
+    // Every other page, for coming soon mode; not the API, Next.js files or files such as images
+    "/((?!api/|_next/|.*\\..*).*)",
+  ],
 };

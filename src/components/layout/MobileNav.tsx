@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X, Phone } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact-details";
 import { tourTypeLinks, visibleNavLinks } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
@@ -137,11 +138,11 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
             </nav>
 
             <div className="flex flex-col gap-3 border-t border-border px-5 py-5">
-              <a href="tel:+94112345678" className="flex items-center gap-2 text-sm font-semibold text-midnight">
+              <a href={PHONE_HREF} className="flex items-center gap-2 text-sm font-semibold text-midnight">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/10 text-accent-dark">
                   <Phone size={16} />
                 </span>
-                +94 11 234 5678
+                {PHONE_DISPLAY}
               </a>
               <Button href="/contact" size="md" className="w-full" onClick={onClose}>
                 Plan My Trip
