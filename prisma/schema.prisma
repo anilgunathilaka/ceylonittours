@@ -545,3 +545,19 @@ model PackageView {
   @@id([packageSlug, day])
   @@map("package_views")
 }
+
+/// General message from the contact form (tour requests are saved as bookings instead)
+model Enquiry {
+  id         String    @id @default(uuid())
+  name       String
+  email      String
+  phone      String?
+  travelDate DateTime? @db.Date
+  message    String
+  /// When the team marked it as done; null while it still needs an answer
+  handledAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([handledAt, createdAt])
+  @@map("enquiries")
+}

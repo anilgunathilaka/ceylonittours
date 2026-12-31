@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AdminFrame } from "@/components/admin/AdminFrame";
 import { getAdminSession } from "@/lib/auth/admin";
 import { prisma } from "@/lib/db";
+import { countEnquiries } from "@/lib/enquiries";
 import { BookingStatus, ReviewStatus } from "@/generated/prisma/enums";
 
 export const metadata: Metadata = {
@@ -17,13 +18,14 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   if (!session) notFound();
 
   // Badges for work waiting on the team
-  const [pendingBookings, pendingReviews] = await Promise.all([
+  const [pendingBookings, pendingReviews, newMessages] = await Promise.all([
     prisma.booking.count({ where: { status: BookingStatus.PENDING, OR: [{ travelDate: null }, { travelDate: { gte: new Date(new Date().toISOString().slice(0, 10)) } }] } }),
     prisma.review.count({ where: { status: ReviewStatus.PENDING } }),
+    countEnquiries("new"),
   ]);
 
   return (
-    <AdminFrame user={{ name: session.user.name ?? "Admin", email: session.user.email ?? "" }} badges={{ bookings: pendingBookings, reviews: pendingReviews }}>
+    <AdminFrame user={{ name: session.user.name ?? "Admin", email: session.user.email ?? "" }} badges={{ bookings: pendingBookings, reviews: pendingReviews, messages: newMessages }}>
       {children}
     </AdminFrame>
   );
