@@ -11,6 +11,12 @@ export const navLinks = [
   { label: "Contact", short: "Contact", href: "/contact" },
 ] as const;
 
+/** Shown at the bottom of the footer */
+export const legalLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+] as const;
+
 /** Temporarily hidden from main/mobile nav — remove entries to restore */
 const HIDDEN_NAV_HREFS = new Set([
   "/custom-tour-builder",

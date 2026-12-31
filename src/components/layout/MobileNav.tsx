@@ -9,6 +9,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact-details";
 import { tourTypeLinks, visibleNavLinks } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { CurrencySwitch } from "@/components/currency/Currency";
 import { UserAvatar } from "@/components/auth/UserAvatar";
 
 export function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -39,6 +40,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
           >
             <div className="flex items-center justify-between border-b border-border px-5 py-5">
               <span className="font-display text-lg font-semibold text-midnight">Menu</span>
+              <CurrencySwitch className="mr-3 ml-auto" />
               <button
                 type="button"
                 onClick={onClose}

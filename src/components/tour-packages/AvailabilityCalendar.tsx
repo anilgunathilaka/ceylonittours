@@ -7,7 +7,8 @@ import { ChevronLeft, ChevronRight, Clock, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { formatDisplayDate, getMonthGrid, toISODate, weekdayLabels } from "@/lib/date";
 import { addDays, DATE_PATTERN, sriLankaToday } from "@/lib/products/slots";
-import { cn, formatCurrency } from "@/lib/utils";
+import { Price } from "@/components/currency/Currency";
+import { cn } from "@/lib/utils";
 import type { ContentImage } from "@/types";
 
 type Tour = { slug: string; title: string; price: number; durationLabel?: string; image: ContentImage };
@@ -193,7 +194,7 @@ export function AvailabilityCalendar({
                         <Clock size={14} aria-hidden /> Starts {tour.times.join(", ")}
                       </span>
                       {tour.durationLabel && <span>{tour.durationLabel}</span>}
-                      <span className="font-semibold text-midnight">From {formatCurrency(tour.price)}</span>
+                      <span className="font-semibold text-midnight">From <Price usd={tour.price} /></span>
                     </p>
                   </div>
                   <Button href={`/tour-packages/${tour.slug}?date=${selectedDate}`}>Book This Date</Button>

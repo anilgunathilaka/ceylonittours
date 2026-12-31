@@ -5,6 +5,8 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SiteChrome } from "@/components/layout/SiteChrome";
+import { CurrencyProvider } from "@/components/currency/Currency";
+import { getLkrRate } from "@/lib/exchange-rate";
 import { AuthSessionProvider } from "@/components/auth/AuthSessionProvider";
 
 // All fonts are files in this project. With next/font/google the build fetches the font CSS separately for
@@ -79,7 +81,9 @@ export const metadata: Metadata = {
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lkrRate = await getLkrRate();
+
   return (
     <html lang="en" className={`${satoshi.variable} ${cormorantGaramond.variable} ${notoSansSinhala.variable}`}>
       <body className="flex min-h-screen flex-col antialiased">
@@ -106,9 +110,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </>
           )}
 
-          <SiteChrome header={<Header />} footer={<Footer />}>
-            {children}
-          </SiteChrome>
+          <CurrencyProvider lkrRate={lkrRate}>
+            <SiteChrome header={<Header />} footer={<Footer />}>
+              {children}
+            </SiteChrome>
+          </CurrencyProvider>
         </AuthSessionProvider>
       </body>
     </html>

@@ -17,7 +17,7 @@ import { WishlistButton } from "@/components/tour-packages/WishlistButton";
 import { OperationForm } from "@/components/admin/OperationForm";
 import { sendCustomerMessageAction } from "@/app/profile/messages-actions";
 import { getMessagesForBookings, type BookingMessage } from "@/lib/booking-messages";
-import { formatCurrency } from "@/lib/utils";
+import { Price, UsdPriceNote } from "@/components/currency/Currency";
 import { getFeaturedPackages } from "@/lib/content";
 import { formatDisplayDate } from "@/lib/date";
 import type { TourPackage } from "@/types";
@@ -109,7 +109,10 @@ function BookingCard({
           {booking.totalPrice !== undefined && (
             <span className="flex items-center gap-1.5">
               <Wallet size={15} />
-              {formatCurrency(booking.totalPrice)} · pay on arrival
+              <span>
+                <Price usd={booking.totalPrice} /> · pay on arrival
+                <UsdPriceNote usd={booking.totalPrice} />
+              </span>
             </span>
           )}
           {duration && (
@@ -394,7 +397,7 @@ export default async function ProfilePage() {
                       </span>
                       <span className="flex min-w-0 flex-col justify-center pr-10">
                         <span className="line-clamp-2 text-sm font-semibold text-midnight">{pkg.title}</span>
-                        <span className="text-xs text-slate">From {formatCurrency(pkg.price)}</span>
+                        <span className="text-xs text-slate">From <Price usd={pkg.price} /></span>
                       </span>
                     </Link>
                     <WishlistButton slug={pkg.slug} variant="icon" className="absolute top-1/2 right-3 -translate-y-1/2" />

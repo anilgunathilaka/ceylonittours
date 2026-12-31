@@ -6,7 +6,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { cn, formatCurrency } from "@/lib/utils";
+import { Price } from "@/components/currency/Currency";
+import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { mapPositionFor } from "@/lib/destination-map";
 import { destinationToursHref } from "@/lib/tour-filters";
@@ -120,7 +121,7 @@ export function SriLankaMapClient({ destinations }: { destinations: Destination[
               <div className="mt-3 flex items-center justify-between gap-3">
                 <span className="text-sm text-white/80">
                   From{" "}
-                  <span className="font-bold text-white">{formatCurrency(active.startingPrice)}</span>
+                  <span className="font-bold text-white"><Price usd={active.startingPrice} /></span>
                 </span>
                 <Link
                   href={destinationToursHref(active.name)}

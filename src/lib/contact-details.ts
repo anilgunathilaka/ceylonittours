@@ -13,3 +13,5 @@ export const ADDRESS = {
   countryCode: "LK",
 } as const;
 export const ADDRESS_DISPLAY = `${ADDRESS.street}, ${ADDRESS.city}, Sri Lanka`;
+
+export const EMAIL = "hello@ceylonittours.com";

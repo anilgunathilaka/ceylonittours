@@ -20,6 +20,7 @@ import {
   writeFilters,
   type TourFilters,
 } from "@/lib/tour-filters";
+import { Price } from "@/components/currency/Currency";
 import { cn, formatCurrency, formatDuration } from "@/lib/utils";
 import type { TourCategory, TourPackage } from "@/types";
 
@@ -248,15 +249,15 @@ function CatalogView({
                 </div>
               )}
 
-              <div className="mt-auto flex items-center justify-between border-t border-border pt-4">
-                <div className="flex items-baseline gap-2">
+              <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+                <div className="flex flex-wrap items-baseline gap-x-2">
                   {pkg.originalPrice && (
-                    <span className="text-sm text-slate line-through">{formatCurrency(pkg.originalPrice)}</span>
+                    <span className="text-sm text-slate line-through"><Price usd={pkg.originalPrice} /></span>
                   )}
-                  <span className="text-lg font-semibold text-midnight">{formatCurrency(pkg.price)}</span>
+                  <span className="text-lg font-semibold text-midnight"><Price usd={pkg.price} /></span>
                   <span className="text-xs text-slate">/ {pkg.priceUnit ?? "person"}</span>
                 </div>
-                <Button href={`/tour-packages/${pkg.slug}`} variant="outlineDark" size="sm">
+                <Button href={`/tour-packages/${pkg.slug}`} variant="outlineDark" size="sm" className="shrink-0 whitespace-nowrap">
                   View Details
                 </Button>
               </div>
