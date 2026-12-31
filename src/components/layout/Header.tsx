@@ -6,6 +6,7 @@ import { Heart, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/layout/Logo";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { CurrencySwitch } from "@/components/currency/Currency";
 import { AuthNav } from "@/components/auth/AuthNav";
 import { tourTypeLinks } from "@/lib/nav";
 
@@ -58,6 +59,7 @@ export function Header() {
 
         {/* Right: saved + auth + CTA */}
         <div className="flex items-center justify-end gap-3 lg:gap-4">
+          <CurrencySwitch className="hidden xl:inline-flex" />
           <Link
             href="/tour-packages"
             aria-label="Saved"

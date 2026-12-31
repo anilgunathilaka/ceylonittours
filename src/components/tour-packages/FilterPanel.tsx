@@ -250,7 +250,7 @@ function PriceFilter({
 
   return (
     <fieldset>
-      <legend className="mb-3 text-sm font-semibold">Price</legend>
+      <legend className="mb-3 text-sm font-semibold">Price (USD)</legend>
       <div className="relative h-6">
         <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-border" />
         <div

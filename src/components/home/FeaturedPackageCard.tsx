@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronsRight } from "lucide-react";
-import { cn, formatCurrency, formatDuration } from "@/lib/utils";
+import { Price } from "@/components/currency/Currency";
+import { cn, formatDuration } from "@/lib/utils";
 import type { TourPackage } from "@/types";
 
 const fade = "transition-all duration-500 ease-out-luxury";
@@ -85,10 +86,10 @@ export function FeaturedPackageCard({ pkg }: { pkg: TourPackage }) {
           <span className="block text-xs font-medium text-slate uppercase">From</span>
           <div className="flex items-baseline gap-2">
             <span className="font-display text-[28px] leading-none font-black tracking-tight text-accent">
-              {formatCurrency(pkg.price)}
+              <Price usd={pkg.price} />
             </span>
             {hasDiscount && (
-              <span className="text-sm text-slate line-through">{formatCurrency(pkg.originalPrice!)}</span>
+              <span className="text-sm text-slate line-through"><Price usd={pkg.originalPrice!} /></span>
             )}
           </div>
         </div>

@@ -41,7 +41,11 @@ const sections: LegalSection[] = [
     body: (
       <>
         <ul>
-          <li>Prices are in US dollars (USD). Each tour shows whether its price is per person or per group.</li>
+          <li>
+            Prices are in US dollars (USD). If you switch the website to Sri Lankan rupees (LKR), those amounts are a guide at a recent exchange
+            rate, and the USD price is the price of your booking.
+          </li>
+          <li>Each tour shows whether its price is per person or per group.</li>
           <li>You pay nothing on this website. Unless we agree something else with you, you pay your guide on arrival, by cash or card.</li>
           <li>The price shown when you book is the price for that booking, unless you change it.</li>
           <li>

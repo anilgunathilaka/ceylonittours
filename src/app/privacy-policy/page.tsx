@@ -107,8 +107,8 @@ const sections: LegalSection[] = [
           </li>
         </ul>
         <p>
-          Some tour pages show a map from OpenStreetMap. Your browser loads it directly, so OpenStreetMap receives your IP address. These
-          companies have their own privacy policies.
+          Some tour pages show a map from OpenStreetMap, and the weather in our home page search comes from Open-Meteo. Your browser loads these
+          directly, so they receive your IP address. These companies have their own privacy policies.
         </p>
         <p>Some of these companies store information outside Sri Lanka, and possibly outside your own country.</p>
       </>
@@ -121,7 +121,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           We use only the cookies needed to sign you in, keep you signed in and protect our forms. Your browser also remembers, until you close
-          the tab, which tour pages you have opened, so that we count each visit once.
+          the tab, which tour pages you have opened, so that we count each visit once. It also remembers whether you chose USD or LKR prices.
         </p>
         <p>
           We do not use advertising or analytics cookies. You can block cookies in your browser, but you will not be able to sign in or book

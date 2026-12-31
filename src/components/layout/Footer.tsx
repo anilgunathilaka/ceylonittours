@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { FooterColumn } from "@/components/layout/FooterColumn";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { ADDRESS_DISPLAY, PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact-details";
+import { CurrencyNote } from "@/components/currency/Currency";
 import { legalLinks } from "@/lib/nav";
 import { getDestinations } from "@/lib/content";
 import { destinationToursHref } from "@/lib/tour-filters";
@@ -137,6 +138,8 @@ export async function Footer() {
               </ul>
             </div>
           </div>
+
+          <CurrencyNote className="mt-6 text-sm text-white/80" />
 
           {/* Full-width wordmark: SVG text stretched edge to edge at any screen width. The space below it on small
               screens keeps it clear of the WhatsApp button. */}

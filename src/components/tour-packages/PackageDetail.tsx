@@ -19,7 +19,8 @@ import { ROUND_TOUR_CATEGORY, CANCELLATION_POLICY_LABELS, FOOD_LABELS, GUIDE_TYP
 import { WHATSAPP_NUMBER } from "@/lib/contact-details";
 import { formatDisplayDate } from "@/lib/date";
 import type { getApprovedReviews } from "@/lib/reviews";
-import { cn, formatCurrency, formatDuration } from "@/lib/utils";
+import { Price } from "@/components/currency/Currency";
+import { cn, formatDuration } from "@/lib/utils";
 
 import type { TourPackage } from "@/types";
 
@@ -111,10 +112,10 @@ export function PackageDetail({
         </p>
       )}
       <p className="text-[15px] text-midnight">
-        From {wasPrice && <span className="ml-1 font-semibold text-slate line-through">{formatCurrency(wasPrice)}</span>}
+        From {wasPrice && <span className="ml-1 font-semibold text-slate line-through"><Price usd={wasPrice} /></span>}
       </p>
       <p className="mb-5 flex flex-wrap items-baseline gap-x-2 text-midnight">
-        <span className={cn("text-2xl font-bold", wasPrice ? "text-accent" : "text-midnight")}>{formatCurrency(fromPrice.amount)}</span>
+        <span className={cn("text-2xl font-bold", wasPrice ? "text-accent" : "text-midnight")}><Price usd={fromPrice.amount} /></span>
         <span className="text-[15px]">per {fromPrice.unit}</span>
         {savePercent > 0 && <span className="rounded-full bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent-dark">Save {savePercent}%</span>}
       </p>
@@ -567,13 +568,12 @@ export function PackageDetail({
 
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-border bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur lg:hidden">
         <div className="leading-tight">
-          <p className="text-xs text-slate">From</p>
-          <p className="text-lg font-semibold text-accent">
-            {wasPrice && <span className="mr-1.5 text-sm font-normal text-slate line-through">{formatCurrency(wasPrice)}</span>}
-            {formatCurrency(fromPrice.amount)} <span className="text-xs font-normal text-slate">/ {fromPrice.unit}</span>
+          <p className="text-xs text-slate">From {wasPrice && <span className="line-through"><Price usd={wasPrice} /></span>}</p>
+          <p className="text-lg font-semibold whitespace-nowrap text-accent">
+            <Price usd={fromPrice.amount} /> <span className="text-xs font-normal text-slate">/ {fromPrice.unit}</span>
           </p>
         </div>
-        <a href="#booking-box" className="inline-flex h-11 items-center rounded-full bg-accent px-5 text-sm font-semibold text-white shadow-card hover:bg-accent-dark">
+        <a href="#booking-box" className="inline-flex h-11 shrink-0 items-center rounded-full bg-accent px-5 text-sm font-semibold whitespace-nowrap text-white shadow-card hover:bg-accent-dark">
           Check availability
         </a>
       </div>
