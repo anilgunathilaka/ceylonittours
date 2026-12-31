@@ -3,10 +3,13 @@ import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { safeCallbackUrl } from "@/lib/auth/redirect";
 import { comingSoonEnabled, staysOpen } from "@/lib/coming-soon";
+import { siteDown, siteDownResponse } from "@/lib/site-down";
 
 const AUTH_PAGES = ["/login", "/register"];
 
 export async function proxy(req: NextRequest) {
+  if (siteDown()) return siteDownResponse();
+
   const { pathname, search, searchParams } = req.nextUrl;
 
   if (comingSoonEnabled() && !staysOpen(pathname)) {
@@ -59,7 +62,7 @@ export const config = {
     "/register",
     "/profile/:path*",
     "/admin/:path*",
-    // Every other page, for coming soon mode; not the API, Next.js files or files such as images
+    // Every other page, for coming soon mode and the site down switch; not the API, Next.js files or files such as images
     "/((?!api/|_next/|.*\\..*).*)",
   ],
 };
